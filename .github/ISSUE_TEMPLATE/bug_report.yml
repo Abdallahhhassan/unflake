@@ -1,0 +1,28 @@
+name: Bug report
+description: Something behaves differently from what the docs say.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the command or workflow step you ran and the output you got.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: framework
+    attributes:
+      label: Test framework and version
+      placeholder: e.g. vitest 5.1.2, pytest 9.0, gotestsum 1.13
+  - type: textarea
+    id: report
+    attributes:
+      label: Report excerpt (optional)
+      description: A minimal excerpt of the test report that reproduces the problem. Remove anything sensitive first.
+      render: xml
