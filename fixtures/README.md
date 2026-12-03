@@ -28,19 +28,23 @@ fixtures/
 
 ### `reports/vitest/basic.*` (Vitest 5.1.2)
 
-Generated from [`sources/vitest-basic`](sources/vitest-basic/sample.test.ts). It has five tests:
+Generated from [`sources/vitest-basic`](sources/vitest-basic/sample.test.ts). It has eight tests:
 
 - a pass,
 - an assertion failure,
 - a skip,
 - a thrown `TypeError`,
-- a **retry flake**: fails on attempt 1, passes on attempt 2.
+- a **retry flake**: fails on attempt 1, passes on attempt 2,
+- a flake that **fails twice** before passing on attempt 3,
+- a flake whose one failed attempt has **two soft-assertion failures**, then passes,
+- a test that **fails all three** of its attempts.
 
 What the two report formats record, which drives the M1 parser design:
 
 | Behavior                                                    | JUnit (`basic.junit.xml`)                                                                                                                              | JSON (`basic.json`)                                                                                               |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
 | Retry flake                                                 | **Invisible**: a plain passing `<testcase>`                                                                                                            | **Visible**: `status: "passed"` with a non-empty `failureMessages`                                                |
+| Several failures before the end                             | Invisible if the test then passes; a test that never passes gets one `<failure>` per error                                                             | One `failureMessages` entry per error, not per attempt                                                            |
 | Thrown error vs. assertion failure                          | Both are `<failure>`, `errors="0"`; only the `type` attribute differs                                                                                  | Both `status: "failed"`                                                                                           |
 | Suite path                                                  | Joined into `name`: `checkout > applies a percentage coupon`; ambiguous if a title has `>` next to a space                                             | Structured `ancestorTitles` array                                                                                 |
 | File                                                        | `classname`, relative to the Vitest root                                                                                                               | Absolute path in the file result's `name` (scrubbed to `<repo>`)                                                  |
@@ -53,9 +57,11 @@ What the two report formats record, which drives the M1 parser design:
   history (M3) but not from retries.
 - Failure output is noisy and path-heavy. That's one more reason ADR-0002 keeps it out of digests
   by default.
-- `failureMessages` is **not** one entry per failed attempt. Vitest 5.1.2's runner keeps every
-  attempt's errors, and one attempt can add several (soft assertions, `AggregateError`). A pass
-  with messages means "failed at least once, then passed"; the exact count isn't recorded.
+- `failureMessages` is **not** one entry per failed attempt. Vitest keeps every attempt's
+  errors, and one attempt can add several (soft assertions, `AggregateError`). The fixture shows
+  it: `settles after two timeouts` (two failed attempts) and `reconciles the ledger` (one failed
+  attempt with two soft assertions) both leave two messages. A pass with messages means "failed
+  at least once, then passed"; the number of failed attempts isn't recorded.
 - `duration` spans all of a test's attempts, including retries and retry delays. The
   [Vitest JSON adapter](../packages/core/src/parsers/vitest-json.ts) keeps it only for tests with
   one known attempt.
