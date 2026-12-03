@@ -52,5 +52,12 @@ What the two report formats record, which drives the M1 parser design:
   history (M3) but not from retries.
 - Failure output is noisy and path-heavy. That's one more reason ADR-0002 keeps it out of digests
   by default.
-- Still to confirm with a fixture: whether `failureMessages` holds one entry per failed attempt when
-  a test fails more than once before passing.
+- `failureMessages` is **not** one entry per failed attempt. Vitest 5.1.2's runner keeps every
+  attempt's errors, and one attempt can add several (soft assertions, `AggregateError`). A pass
+  with messages means "failed at least once, then passed"; the exact count isn't recorded.
+- `duration` spans all of a test's attempts, including retries and retry delays. The
+  [Vitest JSON adapter](../packages/core/src/parsers/vitest-json.ts) keeps it only for tests with
+  one known attempt.
+- Per Vitest's source (no fixture yet), a test file that fails outside any test, because it fails
+  to load or a `beforeAll` hook throws, has `status: "failed"` with no failed test in it. The
+  adapter reports it in `failedFiles`.

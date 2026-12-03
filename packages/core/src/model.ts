@@ -42,3 +42,15 @@ export interface TestCaseResult {
 
 /** Outcome of a test across all of its attempts within one run. */
 export type TestOutcome = "passed" | "failed" | "skipped" | "flaky";
+
+/** What one test report says about a run, normalized. Every parser produces this. */
+export interface TestReport {
+  /** One result per test, in report order. */
+  readonly tests: readonly TestCaseResult[];
+  /**
+   * Test files, relative to the repository root, that failed outside any single test: the file
+   * failed to load, a suite hook threw, or the worker crashed. Their tests may be missing from
+   * `tests` or reported as skipped, so the run failed even if no test did.
+   */
+  readonly failedFiles: readonly string[];
+}
