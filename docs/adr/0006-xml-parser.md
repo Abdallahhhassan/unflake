@@ -1,6 +1,6 @@
 # 0006. Parse XML reports with `@rgrove/parse-xml`, behind one adapter
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
 
 ## Context
