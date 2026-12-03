@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build and test output
+dist/
+coverage/
+test-results/
+*.tsbuildinfo
+
+# Cloudflare / local secrets (never commit these)
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+*.pem
+
+# Personal planning notes, kept locally and never committed
+/notes/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

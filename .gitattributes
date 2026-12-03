@@ -1,0 +1,5 @@
+# Normalize line endings so Windows and Linux contributors (and CI) see identical files.
+* text=auto eol=lf
+
+# Report fixtures are test inputs: never let Git rewrite their bytes.
+fixtures/reports/** -text
