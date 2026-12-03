@@ -4,7 +4,7 @@ packages:
 catalog:
   "@biomejs/biome": ^2.6.9
   # Keep in step with .node-version (types for a newer Node would allow APIs we don't have).
-  "@types/node": ^24.0.0
+  "@types/node": ^26.6.11
   "@vitest/coverage-v8": ^5.1.2
   fast-check: ^4.11.0
   typescript: ^7.0.2
