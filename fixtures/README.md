@@ -38,13 +38,14 @@ Generated from [`sources/vitest-basic`](sources/vitest-basic/sample.test.ts). It
 
 What the two report formats record, which drives the M1 parser design:
 
-| Behavior                           | JUnit (`basic.junit.xml`)                                                                       | JSON (`basic.json`)                                                |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Retry flake                        | **Invisible**: a plain passing `<testcase>`                                                     | **Visible**: `status: "passed"` with a non-empty `failureMessages` |
-| Thrown error vs. assertion failure | Both are `<failure>`, `errors="0"`; only the `type` attribute differs                           | Both `status: "failed"`                                            |
-| Suite path                         | Joined into `name`: `checkout > applies a percentage coupon`; ambiguous if a title contains `>` | Structured `ancestorTitles` array                                  |
-| File                               | `classname`, relative to the Vitest root                                                        | Absolute path in the file result's `name` (scrubbed to `<repo>`)   |
-| Failure output                     | Message plus a short stack                                                                      | Full stack traces including `node_modules` paths                   |
+| Behavior                                                    | JUnit (`basic.junit.xml`)                                                                                                                              | JSON (`basic.json`)                                                                                               |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Retry flake                                                 | **Invisible**: a plain passing `<testcase>`                                                                                                            | **Visible**: `status: "passed"` with a non-empty `failureMessages`                                                |
+| Thrown error vs. assertion failure                          | Both are `<failure>`, `errors="0"`; only the `type` attribute differs                                                                                  | Both `status: "failed"`                                                                                           |
+| Suite path                                                  | Joined into `name`: `checkout > applies a percentage coupon`; ambiguous if a title has `>` next to a space                                             | Structured `ancestorTitles` array                                                                                 |
+| File                                                        | `classname`, relative to the Vitest root                                                                                                               | Absolute path in the file result's `name` (scrubbed to `<repo>`)                                                  |
+| Failure output                                              | Message plus a short stack                                                                                                                             | Full stack traces including `node_modules` paths                                                                  |
+| Errors outside tests (from Vitest's source, no fixture yet) | A failed hook or a file that can't load becomes a `<testcase>` named after the suite or file; unhandled errors go in a `vitest unhandled errors` suite | A failed hook or a file that can't load fails the file; unhandled errors are left out, and `success` ignores them |
 
 **What this means:**
 
@@ -61,3 +62,9 @@ What the two report formats record, which drives the M1 parser design:
 - Per Vitest's source (no fixture yet), a test file that fails outside any test, because it fails
   to load or a `beforeAll` hook throws, has `status: "failed"` with no failed test in it. The
   adapter reports it in `failedFiles`.
+- The [Vitest JUnit dialect](../packages/core/src/parsers/vitest-junit.ts) splits the suite path
+  back out of `name` and resolves `classname` against Vitest's root, so each test gets the same ID
+  as from the JSON report (tested on this fixture). It needs Vitest's root when that isn't the
+  repository root.
+- A run that fails only on an unhandled error looks clean in the JSON report. The Action still
+  exits with the test step's own result, but Unflake can't attribute that failure from JSON.

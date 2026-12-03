@@ -14,6 +14,9 @@ export function relativeToRepo(repoRoot: string, path: string): string | undefin
   return file.slice(prefix.length);
 }
 
+/** Whether `path` is absolute on POSIX (`/a`) or Windows (`C:\a`, `C:/a`, `\\server\a`). */
+export const isAbsolutePath = (path: string): boolean => /^(?:[A-Za-z]:)?[\\/]/.test(path);
+
 function unify(path: string): string {
   const slashed = path.replaceAll("\\", "/");
   return /^[a-z]:/.test(slashed) ? slashed.charAt(0).toUpperCase() + slashed.slice(1) : slashed;

@@ -24,7 +24,7 @@ Each milestone ends in something usable. Estimates assume part-time work.
       ([ADR-0006](adr/0006-xml-parser.md))
 - [x] `feat(core)`: Vitest JSON adapter that detects retry flakes from `failureMessages` on passed
       tests (see `fixtures/README.md`)
-- [ ] `feat(core)`: generic JUnit XML parser; Vitest JUnit dialect (suite path joined into the name, e.g. `checkout > applies coupon`)
+- [x] `feat(core)`: generic JUnit XML parser; Vitest JUnit dialect (suite path joined into the name, e.g. `checkout > applies coupon`)
 - [ ] `test(fixtures)`: Vitest case that fails twice before passing. Vitest's source says
       `failureMessages` holds every error, not one entry per attempt; confirm it with a fixture
 - [ ] `test(fixtures)` + `feat(core)`: pytest, gotestsum, Maven Surefire (`flakyFailure` /
