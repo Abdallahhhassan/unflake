@@ -1,6 +1,6 @@
 import type { TestIdentity } from "../model.js";
 import { parseJunit } from "./junit.js";
-import { isAbsolutePath, relativeToRepo } from "./repo-path.js";
+import { isAbsolutePath, relativeToRepo, withoutTrailingSlashes } from "./repo-path.js";
 import { type ParseResult, reject } from "./result.js";
 
 export interface VitestJunitOptions {
@@ -37,7 +37,7 @@ const UNHANDLED_ERRORS = "vitest unhandled errors";
  */
 export function parseVitestJunit(text: string, options: VitestJunitOptions): ParseResult {
   const separator = options.ancestorSeparator ?? " > ";
-  const vitestRoot = (options.vitestRoot ?? options.repoRoot).replace(/[\\/]+$/, "");
+  const vitestRoot = withoutTrailingSlashes(options.vitestRoot ?? options.repoRoot);
 
   // Vitest's paths are relative to its root, so they're resolved from there rather than
   // taken as repository-relative.

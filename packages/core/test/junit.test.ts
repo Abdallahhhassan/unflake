@@ -379,6 +379,19 @@ describe("parseVitestJunit", () => {
     expect(errorOf(result)).toEqual({ kind: "outside-repo", file: "/elsewhere/a.test.ts" });
   });
 
+  // CodeQL js/polynomial-redos: a regex that trimmed trailing slashes off vitestRoot took
+  // quadratic time on a long run of slashes.
+  it("handles a Vitest root with a long run of slashes in linear time", () => {
+    const vitestRoot = `/${"/".repeat(50_000)}x`;
+    const start = performance.now();
+    expect(
+      errorOf(vitest(testcase('classname="a.test.ts" name="t"'), { vitestRoot })),
+    ).toMatchObject({
+      kind: "outside-repo",
+    });
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
   it("resolves an absolute file attribute against the repository root", () => {
     const result = vitest(testcase('classname="x" file="/repo/src/a.test.ts" name="t"'));
     expect(only(reportOf(result)).identity.file).toBe("src/a.test.ts");

@@ -47,3 +47,26 @@ describe("isAbsolutePath", () => {
     expect(isAbsolutePath(path)).toBe(expected);
   });
 });
+
+describe("relativeToRepo on hostile roots", () => {
+  // CodeQL js/polynomial-redos: trimming trailing slashes with /\/+$/ takes quadratic time on a
+  // long run of slashes that isn't at the end. 50,000 took seconds; linear trimming takes far
+  // under a millisecond.
+  it("handles a root with a long run of slashes in linear time", () => {
+    const root = `/${"/".repeat(50_000)}x`;
+    const start = performance.now();
+    expect(relativeToRepo(root, "/repo/a.test.ts")).toBeUndefined();
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
+  it.each([
+    ["one trailing slash", "/repo/"],
+    ["several trailing slashes", "/repo///"],
+    ["a trailing backslash", "C:\\repo\\"],
+    ["mixed trailing separators", "C:\\repo\\/\\"],
+  ])("ignores %s on the root", (_label, root) => {
+    expect(relativeToRepo(root, root.startsWith("C:") ? "C:/repo/a.ts" : "/repo/a.ts")).toBe(
+      "a.ts",
+    );
+  });
+});
