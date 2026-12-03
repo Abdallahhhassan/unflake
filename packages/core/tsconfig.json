@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    // No Node or DOM types on purpose: core must stay free of I/O (see AGENTS.md).
+    // Reaching for `process`, `fs` or `fetch` here is a compile error, not a code-review comment.
+    "types": []
+  },
+  "include": ["src"]
+}

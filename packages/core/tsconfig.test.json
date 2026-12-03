@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    // Tests and tooling may use Node (e.g. to read fixture files); src may not.
+    "types": ["node"]
+  },
+  "include": ["src", "test", "vitest.config.ts"]
+}
