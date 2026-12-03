@@ -27,13 +27,13 @@ This describes the **target** design. The _Status_ column says what exists today
 
 ## Components
 
-| Component         | Responsibility                                                                                               | Runs on                    | Status                                                                     |
-| ----------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------- | -------------------------------------------------------------------------- |
-| `packages/core`   | Normalized model, report parsers, test identity, flake evidence, scoring, verdicts. **Pure functions only.** | Anywhere                   | Model, test identity and the Vitest JSON parser built; other parsers in M1 |
-| `packages/cli`    | Read report files, call core, print a summary or upload                                                      | Developer machines, any CI | M1                                                                         |
-| `packages/action` | Parse, summarize, upload with OIDC, apply quarantine, **fail open**                                          | GitHub Actions runners     | M2                                                                         |
-| `apps/api`        | Auth, routing, GitHub App webhooks, REST API, one Durable Object per repo                                    | Cloudflare Workers         | M3                                                                         |
-| `apps/web`        | Dashboard: flaky-test leaderboard, per-test timeline, quarantine                                             | Worker static assets       | M3                                                                         |
+| Component         | Responsibility                                                                                               | Runs on                    | Status                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------- | ---------------------------------------------------------------------------------- |
+| `packages/core`   | Normalized model, report parsers, test identity, flake evidence, scoring, verdicts. **Pure functions only.** | Anywhere                   | Model, test identity, Vitest JSON and JUnit XML parsers built; more dialects in M1 |
+| `packages/cli`    | Read report files, call core, print a summary or upload                                                      | Developer machines, any CI | M1                                                                                 |
+| `packages/action` | Parse, summarize, upload with OIDC, apply quarantine, **fail open**                                          | GitHub Actions runners     | M2                                                                                 |
+| `apps/api`        | Auth, routing, GitHub App webhooks, REST API, one Durable Object per repo                                    | Cloudflare Workers         | M3                                                                                 |
+| `apps/web`        | Dashboard: flaky-test leaderboard, per-test timeline, quarantine                                             | Worker static assets       | M3                                                                                 |
 
 ## Flow: a pull request run fails
 

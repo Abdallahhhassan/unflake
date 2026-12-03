@@ -1,7 +1,7 @@
 import { assertNever } from "../assert.js";
 import type { Attempt, AttemptOutcome, TestCaseResult, TestReport } from "../model.js";
 import { relativeToRepo } from "./repo-path.js";
-import type { ParseError, ParseResult } from "./result.js";
+import { type ParseResult, parsed, reject, unexpected } from "./result.js";
 
 export interface VitestJsonOptions {
   /**
@@ -32,13 +32,7 @@ export function parseVitestJson(text: string, options: VitestJsonOptions): Parse
   } catch (error) {
     return { ok: false, error: { kind: "syntax", message: String(error) } };
   }
-  try {
-    return { ok: true, report: readReport(json, options.repoRoot) };
-  } catch (error) {
-    // Only a bad report becomes a value; anything else is a bug and must surface.
-    if (error instanceof ReportError) return { ok: false, error: error.detail };
-    throw error;
-  }
+  return parsed(() => readReport(json, options.repoRoot));
 }
 
 /** Statuses Vitest 5.1.2 writes for a test (`StatusMap` in its JSON reporter). */
@@ -123,24 +117,8 @@ function attemptsOf(
 const attempt = (outcome: AttemptOutcome, durationMs: number | undefined): Attempt =>
   durationMs === undefined ? { outcome } : { outcome, durationMs };
 
-// Validation of the untrusted report. Each reader returns the value with a precise type or
-// throws a ReportError naming the first value that doesn't fit; parseVitestJson turns that
-// into a ParseError.
-
-class ReportError extends Error {
-  readonly detail: ParseError;
-  constructor(detail: ParseError) {
-    super(detail.kind);
-    this.detail = detail;
-  }
-}
-
-function reject(detail: ParseError): never {
-  throw new ReportError(detail);
-}
-
-const unexpected = (path: string, expected: string): never =>
-  reject({ kind: "shape", path, expected });
+// Validation of the untrusted report. Each reader returns the value with a precise type, or
+// abandons the report naming the first value that doesn't fit.
 
 type JsonObject = Readonly<Record<string, unknown>>;
 

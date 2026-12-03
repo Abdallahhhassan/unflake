@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { relativeToRepo } from "../src/parsers/repo-path.js";
+import { isAbsolutePath, relativeToRepo } from "../src/parsers/repo-path.js";
 
 describe("relativeToRepo", () => {
   it.each<[string, string, string, string | undefined]>([
@@ -28,5 +28,45 @@ describe("relativeToRepo", () => {
     ["a different case outside the drive letter", "/Repo", "/repo/a.test.ts", undefined],
   ])("%s", (_label, repoRoot, path, expected) => {
     expect(relativeToRepo(repoRoot, path)).toBe(expected);
+  });
+});
+
+describe("isAbsolutePath", () => {
+  it.each<[string, boolean]>([
+    ["/home/runner/work/repo/a.test.ts", true],
+    ["C:\\work\\repo\\a.test.ts", true],
+    ["c:/work/repo/a.test.ts", true],
+    ["\\\\server\\share\\a.test.ts", true],
+    ["src/a.test.ts", false],
+    ["./a.test.ts", false],
+    ["a.test.ts", false],
+    // Relative to the current directory of drive C, not absolute.
+    ["C:a.test.ts", false],
+    ["", false],
+  ])("%s → %s", (path, expected) => {
+    expect(isAbsolutePath(path)).toBe(expected);
+  });
+});
+
+describe("relativeToRepo on hostile roots", () => {
+  // CodeQL js/polynomial-redos: trimming trailing slashes with /\/+$/ takes quadratic time on a
+  // long run of slashes that isn't at the end. 50,000 took seconds; linear trimming takes far
+  // under a millisecond.
+  it("handles a root with a long run of slashes in linear time", () => {
+    const root = `/${"/".repeat(50_000)}x`;
+    const start = performance.now();
+    expect(relativeToRepo(root, "/repo/a.test.ts")).toBeUndefined();
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
+  it.each([
+    ["one trailing slash", "/repo/"],
+    ["several trailing slashes", "/repo///"],
+    ["a trailing backslash", "C:\\repo\\"],
+    ["mixed trailing separators", "C:\\repo\\/\\"],
+  ])("ignores %s on the root", (_label, root) => {
+    expect(relativeToRepo(root, root.startsWith("C:") ? "C:/repo/a.ts" : "/repo/a.ts")).toBe(
+      "a.ts",
+    );
   });
 });

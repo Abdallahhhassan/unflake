@@ -8,5 +8,7 @@ export type {
   TestReport,
 } from "./model.js";
 export { outcomeOf, type RunSummary, summarize } from "./outcome.js";
+export { type JunitXmlOptions, parseJunitXml } from "./parsers/junit.js";
 export type { ParseError, ParseResult } from "./parsers/result.js";
 export { parseVitestJson, type VitestJsonOptions } from "./parsers/vitest-json.js";
+export { parseVitestJunit, type VitestJunitOptions } from "./parsers/vitest-junit.js";
