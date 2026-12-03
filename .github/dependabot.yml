@@ -11,6 +11,11 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+    ignore:
+      # @types/node must match the Node major we run on (.node-version, CI). Raise it
+      # together with Node in one deliberate change, never on its own.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
