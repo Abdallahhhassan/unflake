@@ -1,0 +1,56 @@
+# Test-report fixtures
+
+Real reports produced by real test frameworks. They are the input data for the parsers in
+`packages/core`, so parser behavior is tested against what frameworks actually emit, not what we
+assume they emit.
+
+## Layout
+
+```
+fixtures/
+├─ sources/<framework>-<scenario>/   # sample suite that produces a report (generator input)
+└─ reports/<framework>/              # generated reports + provenance.json (never hand-edited)
+```
+
+## Rules
+
+1. **Generated, never hand-written.** Run `pnpm fixtures:generate`. Commit the source, the reports
+   and `provenance.json` together.
+2. **Provenance is automatic.** The generator records the framework version, Node version, exit
+   code and timestamp next to each report.
+3. **Scrubbed.** The repository path becomes `<repo>` and the hostname becomes `fixture-host`. The
+   generator refuses to write a report that still contains this machine's hostname or username.
+4. **Reports from users** (e.g. attached to a bug) must be minimized and anonymized first, with
+   provenance written by hand in the PR.
+5. **Every parser bug gets a fixture** that reproduces it.
+
+## Current fixtures
+
+### `reports/vitest/basic.*` (Vitest 5.1.2)
+
+Generated from [`sources/vitest-basic`](sources/vitest-basic/sample.test.ts). It has five tests:
+
+- a pass,
+- an assertion failure,
+- a skip,
+- a thrown `TypeError`,
+- a **retry flake**: fails on attempt 1, passes on attempt 2.
+
+What the two report formats record, which drives the M1 parser design:
+
+| Behavior                           | JUnit (`basic.junit.xml`)                                                                       | JSON (`basic.json`)                                                |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Retry flake                        | **Invisible**: a plain passing `<testcase>`                                                     | **Visible**: `status: "passed"` with a non-empty `failureMessages` |
+| Thrown error vs. assertion failure | Both are `<failure>`, `errors="0"`; only the `type` attribute differs                           | Both `status: "failed"`                                            |
+| Suite path                         | Joined into `name`: `checkout > applies a percentage coupon`; ambiguous if a title contains `>` | Structured `ancestorTitles` array                                  |
+| File                               | `classname`, relative to the Vitest root                                                        | Absolute path in the file result's `name` (scrubbed to `<repo>`)   |
+| Failure output                     | Message plus a short stack                                                                      | Full stack traces including `node_modules` paths                   |
+
+**What this means:**
+
+- For Vitest, prefer the JSON reporter. With JUnit only, flakes can be detected from cross-run
+  history (M3) but not from retries.
+- Failure output is noisy and path-heavy. That's one more reason ADR-0002 keeps it out of digests
+  by default.
+- Still to confirm with a fixture: whether `failureMessages` holds one entry per failed attempt when
+  a test fails more than once before passing.
