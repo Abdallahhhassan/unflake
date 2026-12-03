@@ -1,6 +1,6 @@
 # 0005. Identify a test by a hash of its normalized identity
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
 
 ## Context
