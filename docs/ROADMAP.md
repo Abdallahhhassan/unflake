@@ -25,8 +25,8 @@ Each milestone ends in something usable. Estimates assume part-time work.
 - [x] `feat(core)`: Vitest JSON adapter that detects retry flakes from `failureMessages` on passed
       tests (see `fixtures/README.md`)
 - [x] `feat(core)`: generic JUnit XML parser; Vitest JUnit dialect (suite path joined into the name, e.g. `checkout > applies coupon`)
-- [ ] `test(fixtures)`: Vitest case that fails twice before passing. Vitest's source says
-      `failureMessages` holds every error, not one entry per attempt; confirm it with a fixture
+- [x] `test(fixtures)`: Vitest case that fails twice before passing. Confirmed: `failureMessages`
+      holds one entry per error, not per attempt
 - [ ] `test(fixtures)` + `feat(core)`: pytest, gotestsum, Maven Surefire (`flakyFailure` /
       `rerunFailure`) and Playwright JSON (`flaky` status), each fixture-first
 - [ ] `feat(core)`: digest format v1 (`schemaVersion`, `parserVersion`) with a schema

@@ -52,6 +52,9 @@ describe("parseJunitXml on the Vitest 5.1.2 fixture", () => {
         "checkout > supports gift cards",
         "checkout > charges the card under load",
         "tax > currencies > rounds half-even for JPY",
+        "payments > settles after two timeouts",
+        "payments > reconciles the ledger",
+        "payments > refunds to an expired card",
       ].map((name) => ({ framework: "junit", suite: ["sample.test.ts"], name })),
     );
   });
@@ -62,6 +65,10 @@ describe("parseJunitXml on the Vitest 5.1.2 fixture", () => {
       "failed",
       "skipped",
       "passed",
+      "failed",
+      "passed",
+      "passed",
+      // Vitest writes one <failure> per error, three here; it's still one failed test.
       "failed",
     ]);
   });
@@ -258,6 +265,9 @@ describe("parseVitestJunit on the Vitest 5.1.2 fixture", () => {
       identity(["checkout"], "supports gift cards"),
       identity(["checkout"], "charges the card under load"),
       identity(["tax", "currencies"], "rounds half-even for JPY"),
+      identity(["payments"], "settles after two timeouts"),
+      identity(["payments"], "reconciles the ledger"),
+      identity(["payments"], "refunds to an expired card"),
     ]);
   });
 
@@ -268,11 +278,11 @@ describe("parseVitestJunit on the Vitest 5.1.2 fixture", () => {
   });
 
   // The fixtures README documents this: JUnit records only the final attempt.
-  it("can't see the retry flake, which JUnit records as a plain pass", () => {
+  it("can't see the retry flakes, which JUnit records as plain passes", () => {
     expect(summarize(report.tests)).toEqual({
-      total: 5,
-      passed: 2,
-      failed: 2,
+      total: 8,
+      passed: 4,
+      failed: 3,
       skipped: 1,
       flaky: 0,
     });

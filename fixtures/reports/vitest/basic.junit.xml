@@ -1,27 +1,57 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="5" failures="2" errors="0" time="0.0311628">
-    <testsuite name="sample.test.ts" timestamp="2026-12-02T23:01:56.829Z" hostname="fixture-host" tests="5" failures="2" errors="0" skipped="1" time="0.0311628">
-        <testcase classname="sample.test.ts" name="checkout &gt; applies a percentage coupon" time="0.00432">
+<testsuites name="vitest tests" tests="8" failures="3" errors="0" time="0.0491244">
+    <testsuite name="sample.test.ts" timestamp="2026-12-03T23:21:14.256Z" hostname="fixture-host" tests="8" failures="3" errors="0" skipped="1" time="0.0491244">
+        <testcase classname="sample.test.ts" name="checkout &gt; applies a percentage coupon" time="0.0052051">
         </testcase>
-        <testcase classname="sample.test.ts" name="checkout &gt; rejects an expired coupon" time="0.0180789">
+        <testcase classname="sample.test.ts" name="checkout &gt; rejects an expired coupon" time="0.0188568">
             <failure message="expected &apos;expired&apos; to be &apos;valid&apos; // Object.is equality" type="AssertionError">
 AssertionError: expected &apos;expired&apos; to be &apos;valid&apos; // Object.is equality
 
 Expected: &quot;valid&quot;
 Received: &quot;expired&quot;
 
- ❯ sample.test.ts:15:23
+ ❯ sample.test.ts:17:23
             </failure>
         </testcase>
         <testcase classname="sample.test.ts" name="checkout &gt; supports gift cards" time="0">
             <skipped/>
         </testcase>
-        <testcase classname="sample.test.ts" name="checkout &gt; charges the card under load" time="0.0023029">
+        <testcase classname="sample.test.ts" name="checkout &gt; charges the card under load" time="0.0026794">
         </testcase>
-        <testcase classname="sample.test.ts" name="tax &gt; currencies &gt; rounds half-even for JPY" time="0.0015571">
+        <testcase classname="sample.test.ts" name="tax &gt; currencies &gt; rounds half-even for JPY" time="0.0019832">
             <failure message="unexpected currency: XXX" type="TypeError">
 TypeError: unexpected currency: XXX
- ❯ sample.test.ts:32:13
+ ❯ sample.test.ts:34:13
+            </failure>
+        </testcase>
+        <testcase classname="sample.test.ts" name="payments &gt; settles after two timeouts" time="0.0035489">
+        </testcase>
+        <testcase classname="sample.test.ts" name="payments &gt; reconciles the ledger" time="0.006419">
+        </testcase>
+        <testcase classname="sample.test.ts" name="payments &gt; refunds to an expired card" time="0.0045416">
+            <failure message="expected &apos;declined&apos; to be &apos;refunded&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;declined&apos; to be &apos;refunded&apos; // Object.is equality
+
+Expected: &quot;refunded&quot;
+Received: &quot;declined&quot;
+
+ ❯ sample.test.ts:55:24
+            </failure>
+            <failure message="expected &apos;declined&apos; to be &apos;refunded&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;declined&apos; to be &apos;refunded&apos; // Object.is equality
+
+Expected: &quot;refunded&quot;
+Received: &quot;declined&quot;
+
+ ❯ sample.test.ts:55:24
+            </failure>
+            <failure message="expected &apos;declined&apos; to be &apos;refunded&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;declined&apos; to be &apos;refunded&apos; // Object.is equality
+
+Expected: &quot;refunded&quot;
+Received: &quot;declined&quot;
+
+ ❯ sample.test.ts:55:24
             </failure>
         </testcase>
     </testsuite>

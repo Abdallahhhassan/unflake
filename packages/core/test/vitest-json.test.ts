@@ -43,6 +43,9 @@ describe("parseVitestJson on the Vitest 5.1.2 fixture", () => {
       identity(["checkout"], "supports gift cards"),
       identity(["checkout"], "charges the card under load"),
       identity(["tax", "currencies"], "rounds half-even for JPY"),
+      identity(["payments"], "settles after two timeouts"),
+      identity(["payments"], "reconciles the ledger"),
+      identity(["payments"], "refunds to an expired card"),
     ]);
   });
 
@@ -52,6 +55,9 @@ describe("parseVitestJson on the Vitest 5.1.2 fixture", () => {
     ["supports gift cards", "skipped"],
     ["charges the card under load", "flaky"],
     ["rounds half-even for JPY", "failed"],
+    ["settles after two timeouts", "flaky"],
+    ["reconciles the ledger", "flaky"],
+    ["refunds to an expired card", "failed"],
   ])("%s → %s", (name, expected) => {
     expect(outcomeOf(testNamed(report, name).attempts)).toBe(expected);
   });
@@ -63,6 +69,23 @@ describe("parseVitestJson on the Vitest 5.1.2 fixture", () => {
     ]);
   });
 
+  // The fixture shows why the failed attempts can't be counted: two failures before a pass and
+  // two soft assertions in one attempt both leave two messages (fixtures/README.md).
+  it.each(["settles after two timeouts", "reconciles the ledger"])(
+    "records %s as one failed attempt then a pass, whatever the message count",
+    (name) => {
+      expect(testNamed(report, name).attempts).toEqual([
+        { outcome: "failed" },
+        { outcome: "passed" },
+      ]);
+    },
+  );
+
+  it("records a test that failed every retry as one failed attempt", () => {
+    const attempts = testNamed(report, "refunds to an expired card").attempts;
+    expect(attempts).toEqual([{ outcome: "failed", durationMs: expect.any(Number) }]);
+  });
+
   it("keeps Vitest's duration on tests with a single attempt", () => {
     const [attempt] = testNamed(report, "applies a percentage coupon").attempts;
     expect(attempt.durationMs).toBeGreaterThan(0);
@@ -71,11 +94,11 @@ describe("parseVitestJson on the Vitest 5.1.2 fixture", () => {
 
   it("summarizes to the counts the fixture README describes", () => {
     expect(summarize(report.tests)).toEqual({
-      total: 5,
+      total: 8,
       passed: 1,
-      failed: 2,
+      failed: 3,
       skipped: 1,
-      flaky: 1,
+      flaky: 3,
     });
   });
 

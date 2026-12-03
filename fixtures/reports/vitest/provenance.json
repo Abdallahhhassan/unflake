@@ -5,7 +5,7 @@
   "frameworkVersion": "5.1.2",
   "node": "v24.18.0",
   "frameworkExitCode": 1,
-  "generatedAt": "2026-12-02T23:01:56.995Z",
+  "generatedAt": "2026-12-03T23:21:14.406Z",
   "reports": [
     "fixtures/reports/vitest/basic.junit.xml",
     "fixtures/reports/vitest/basic.json"

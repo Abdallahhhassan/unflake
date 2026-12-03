@@ -23,7 +23,7 @@ describe("parseXmlDocument", () => {
     );
     const root = rootOf(fixture);
     expect(root.name).toBe("testsuites");
-    expect(root.attributes.get("tests")).toBe("5");
+    expect(root.attributes.get("tests")).toBe("8");
     const [suite] = root.children;
     expect(suite?.children.map((testcase) => testcase.attributes.get("name"))).toEqual([
       "checkout > applies a percentage coupon",
@@ -31,6 +31,9 @@ describe("parseXmlDocument", () => {
       "checkout > supports gift cards",
       "checkout > charges the card under load",
       "tax > currencies > rounds half-even for JPY",
+      "payments > settles after two timeouts",
+      "payments > reconciles the ledger",
+      "payments > refunds to an expired card",
     ]);
   });
 
