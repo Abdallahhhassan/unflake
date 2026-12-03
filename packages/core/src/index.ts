@@ -5,5 +5,8 @@ export type {
   TestCaseResult,
   TestIdentity,
   TestOutcome,
+  TestReport,
 } from "./model.js";
 export { outcomeOf, type RunSummary, summarize } from "./outcome.js";
+export type { ParseError, ParseResult } from "./parsers/result.js";
+export { parseVitestJson, type VitestJsonOptions } from "./parsers/vitest-json.js";

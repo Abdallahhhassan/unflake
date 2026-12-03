@@ -22,11 +22,11 @@ Each milestone ends in something usable. Estimates assume part-time work.
       normalization rules and property tests ([ADR-0005](adr/0005-test-identity.md))
 - [x] `docs(adr)`: choose an XML parser that runs in both Node and Workers
       ([ADR-0006](adr/0006-xml-parser.md))
-- [ ] `feat(core)`: Vitest JSON adapter that detects retry flakes from `failureMessages` on passed
+- [x] `feat(core)`: Vitest JSON adapter that detects retry flakes from `failureMessages` on passed
       tests (see `fixtures/README.md`)
 - [ ] `feat(core)`: generic JUnit XML parser; Vitest JUnit dialect (suite path joined into the name, e.g. `checkout > applies coupon`)
-- [ ] `test(fixtures)`: Vitest case that fails twice before passing (does `failureMessages` hold
-      one entry per attempt?)
+- [ ] `test(fixtures)`: Vitest case that fails twice before passing. Vitest's source says
+      `failureMessages` holds every error, not one entry per attempt; confirm it with a fixture
 - [ ] `test(fixtures)` + `feat(core)`: pytest, gotestsum, Maven Surefire (`flakyFailure` /
       `rerunFailure`) and Playwright JSON (`flaky` status), each fixture-first
 - [ ] `feat(core)`: digest format v1 (`schemaVersion`, `parserVersion`) with a schema
