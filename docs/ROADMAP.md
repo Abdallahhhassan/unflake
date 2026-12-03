@@ -1,0 +1,62 @@
+# Roadmap
+
+Each milestone ends in something usable. Estimates assume part-time work.
+
+## M0: Foundations
+
+- [x] pnpm monorepo with a version catalog, Node 24, strict TypeScript 7
+- [x] Biome (lint + format), Vitest with coverage thresholds, fast-check property tests
+- [x] `packages/core` domain model: attempts, outcomes, run summary (100% covered)
+- [x] `core` compiles without Node or DOM types, so I/O there is a compile error
+- [x] CI workflow, Dependabot with a 7-day cooldown, PR and issue templates
+- [x] ADRs 0001–0004, `ARCHITECTURE.md`, `PRODUCT.md`, `AGENTS.md`
+- [x] First generated fixture (Vitest JUnit + JSON) with automatic provenance and scrubbing
+- [ ] First push: CI green on GitHub
+- [ ] Repository settings: branch protection with required checks, CodeQL default setup, secret
+      scanning push protection, private vulnerability reporting
+
+## M1: Core engine and CLI (weeks 1–2)
+
+- [ ] `feat(core)`: stable test identity (hash of framework, file, suite path, name) with
+      normalization rules and property tests
+- [ ] `docs(adr)`: choose an XML parser that runs in both Node and Workers
+- [ ] `feat(core)`: Vitest JSON adapter that detects retry flakes from `failureMessages` on passed
+      tests (see `fixtures/README.md`)
+- [ ] `feat(core)`: generic JUnit XML parser; Vitest JUnit dialect (suite path joined into the name, e.g. `checkout > applies coupon`)
+- [ ] `test(fixtures)`: Vitest case that fails twice before passing (does `failureMessages` hold
+      one entry per attempt?)
+- [ ] `test(fixtures)` + `feat(core)`: pytest, gotestsum, Maven Surefire (`flakyFailure` /
+      `rerunFailure`) and Playwright JSON (`flaky` status), each fixture-first
+- [ ] `feat(core)`: digest format v1 (`schemaVersion`, `parserVersion`) with a schema
+- [ ] `feat(cli)`: `unflake analyze <glob>` with a table and `--json`
+- [ ] `chore`: publish `@unflake/core` 0.1.0 (drop `private`, add Changesets)
+
+## M2: GitHub Action (weeks 2–3)
+
+- [ ] Action parses reports, writes a job summary, honors a local quarantine file
+- [ ] Fail-open behavior with tests
+- [ ] Dogfood: this repository's CI runs the Action on its own JUnit output
+
+## M3: Hosted history (weeks 3–5)
+
+- [ ] Spike: Durable Object ingest cost on the free plan (ADR-0004)
+- [ ] Decide fork PR handling (ADR-0003)
+- [ ] Worker + OIDC ingest, Durable Object per repo, R2 digests
+- [ ] Scoring with a confidence bound, plus verdicts
+- [ ] GitHub App: check runs and one sticky comment
+- [ ] Dashboard v1: leaderboard, per-test timeline
+
+## M4: Quarantine and alerts (weeks 5–7)
+
+- [ ] Time-boxed, server-managed quarantine; tests leave quarantine automatically once fixed
+- [ ] Auto-opened issues for new flakes; Slack and Discord webhooks; weekly digest
+
+## M5: Monetization (weeks 7–9)
+
+- [ ] Organizations, plans and quotas; merchant-of-record billing; landing page and docs;
+      terms and privacy policy; GitHub Marketplace listing
+
+## M6: Growth
+
+- [ ] CLI uploads from other CI providers; cost-of-flakiness report; root-cause hints; an
+      agent-facing API
