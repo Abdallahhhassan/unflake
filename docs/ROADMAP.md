@@ -2,7 +2,7 @@
 
 Each milestone ends in something usable. Estimates assume part-time work.
 
-## M0: Foundations
+## M0: Foundations (done)
 
 - [x] pnpm monorepo with a version catalog, Node 24, strict TypeScript 7
 - [x] Biome (lint + format), Vitest with coverage thresholds, fast-check property tests
@@ -11,9 +11,10 @@ Each milestone ends in something usable. Estimates assume part-time work.
 - [x] CI workflow, Dependabot with a 7-day cooldown, PR and issue templates
 - [x] ADRs 0001–0004, `ARCHITECTURE.md`, `PRODUCT.md`, `AGENTS.md`
 - [x] First generated fixture (Vitest JUnit + JSON) with automatic provenance and scrubbing
-- [ ] First push: CI green on GitHub
-- [ ] Repository settings: branch protection with required checks, CodeQL default setup, secret
-      scanning push protection, private vulnerability reporting
+- [x] First push: CI green on GitHub
+- [x] Repository settings: a `main` ruleset (PRs required, CI check required, no force pushes or
+      deletions), CodeQL default setup, secret scanning with push protection, private
+      vulnerability reporting
 
 ## M1: Core engine and CLI (weeks 1–2)
 
