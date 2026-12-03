@@ -9,6 +9,7 @@ consequences. See [ADR-0001](0001-record-architecture-decisions.md) for why we k
 | [0002](0002-parse-reports-on-the-client.md)           | Parse test reports on the client; ingest normalized digests | Accepted |
 | [0003](0003-authenticate-uploads-with-github-oidc.md) | Authenticate CI uploads with GitHub Actions OIDC            | Proposed |
 | [0004](0004-durable-object-per-repository.md)         | One Durable Object per repository as the single writer      | Proposed |
+| [0005](0005-test-identity.md)                         | Identify a test by a hash of its normalized identity        | Accepted |
 
 ## Writing a new ADR
 

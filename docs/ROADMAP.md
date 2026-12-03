@@ -18,8 +18,8 @@ Each milestone ends in something usable. Estimates assume part-time work.
 
 ## M1: Core engine and CLI (weeks 1–2)
 
-- [ ] `feat(core)`: stable test identity (hash of framework, file, suite path, name) with
-      normalization rules and property tests
+- [x] `feat(core)`: stable test identity (hash of framework, file, suite path, name) with
+      normalization rules and property tests ([ADR-0005](adr/0005-test-identity.md))
 - [ ] `docs(adr)`: choose an XML parser that runs in both Node and Workers
 - [ ] `feat(core)`: Vitest JSON adapter that detects retry flakes from `failureMessages` on passed
       tests (see `fixtures/README.md`)

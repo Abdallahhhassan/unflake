@@ -22,7 +22,7 @@ export interface Attempt {
 
 /**
  * Where a test lives, as reported by its framework.
- * Hashing this into a stable test ID is milestone M1 (see docs/ROADMAP.md).
+ * `testIdOf` (identity.ts) normalizes it and hashes it into a stable test ID.
  */
 export interface TestIdentity {
   /** Normalized framework name, e.g. `vitest`, `pytest`, `go`. */
