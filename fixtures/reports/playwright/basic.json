@@ -1,0 +1,1012 @@
+{
+  "config": {
+    "argv": [
+      "node",
+      "<repo>\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "fixtures/sources/playwright-basic/playwright.config.ts",
+      "--reporter=list,json"
+    ],
+    "configFile": "<repo>\\fixtures\\sources\\playwright-basic\\playwright.config.ts",
+    "rootDir": "<repo>/fixtures/sources/playwright-basic",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<repo>/fixtures/sources/playwright-basic/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "<repo>/fixtures/sources/playwright-basic",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 2000
+      },
+      {
+        "outputDir": "<repo>/fixtures/sources/playwright-basic/test-results",
+        "repeatEach": 2,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile",
+        "name": "mobile",
+        "testDir": "<repo>/fixtures/sources/playwright-basic",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 2000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<repo>\\fixtures\\sources\\playwright-basic\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "<repo>\\fixtures\\sources\\playwright-basic",
+        "snapshotDir": "<repo>\\fixtures\\sources\\playwright-basic",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 2000,
+        "use": {},
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<repo>\\fixtures\\sources\\playwright-basic\\test-results",
+        "repeatEach": 2,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "mobile",
+        "testDir": "<repo>\\fixtures\\sources\\playwright-basic",
+        "snapshotDir": "<repo>\\fixtures\\sources\\playwright-basic",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 2000,
+        "use": {},
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "mobile"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "sample.spec.ts",
+      "file": "sample.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "checkout",
+          "file": "sample.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "applies a percentage coupon",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 2000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:30:36.830Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-1cfac968e1fbcb7dde50",
+              "file": "sample.spec.ts",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "rejects an expired coupon",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 2000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 10,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mvali\u001b[27md\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mexpire\u001b[27md\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mvali\u001b[27md\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mexpire\u001b[27md\"\u001b[39m\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:17:23",
+                        "location": {
+                          "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                          "column": 23,
+                          "line": 17
+                        },
+                        "snippet": "  15 |\n  16 |   test(\"rejects an expired coupon\", () => {\n> 17 |     expect(\"expired\").toBe(\"valid\"); // assertion failure, no retries\n     |                       ^\n  18 |   });\n  19 |\n  20 |   test.skip(\"supports gift cards\", () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                            "column": 23,
+                            "line": 17
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mvali\u001b[27md\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mexpire\u001b[27md\"\u001b[39m\n\n  15 |\n  16 |   test(\"rejects an expired coupon\", () => {\n> 17 |     expect(\"expired\").toBe(\"valid\"); // assertion failure, no retries\n     |                       ^\n  18 |   });\n  19 |\n  20 |   test.skip(\"supports gift cards\", () => {\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:17:23"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:30:36.922Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<repo>\\fixtures\\sources\\playwright-basic\\test-results\\sample-checkout-rejects-an-expired-coupon-desktop\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                        "column": 23,
+                        "line": 17
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-b5c11f08e62f42289767",
+              "file": "sample.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "supports gift cards",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 2000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                        "line": 20,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:30:38.317Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "location": {
+                            "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                            "line": 20,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-459a10e25593668fe53c",
+              "file": "sample.spec.ts",
+              "line": 20,
+              "column": 8
+            },
+            {
+              "title": "declines a stolen card",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 2000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "location": {
+                        "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 22,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mdeclin\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mapprov\u001b[27med\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mdeclin\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mapprov\u001b[27med\"\u001b[39m\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:25:24",
+                        "location": {
+                          "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                          "column": 24,
+                          "line": 25
+                        },
+                        "snippet": "  23 |\n  24 |   test.fail(\"declines a stolen card\", () => {\n> 25 |     expect(\"approved\").toBe(\"declined\"); // fails as expected, so Playwright counts it as passing\n     |                        ^\n  26 |   });\n  27 | });\n  28 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                            "column": 24,
+                            "line": 25
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mdeclin\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mapprov\u001b[27med\"\u001b[39m\n\n  23 |\n  24 |   test.fail(\"declines a stolen card\", () => {\n> 25 |     expect(\"approved\").toBe(\"declined\"); // fails as expected, so Playwright counts it as passing\n     |                        ^\n  26 |   });\n  27 | });\n  28 |\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:25:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:30:38.319Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "location": {
+                            "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<repo>\\fixtures\\sources\\playwright-basic\\test-results\\sample-checkout-declines-a-stolen-card-desktop\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                        "column": 24,
+                        "line": 25
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-54ff8f3fd6e1c31c38ea",
+              "file": "sample.spec.ts",
+              "line": 24,
+              "column": 8
+            }
+          ]
+        },
+        {
+          "title": "tax",
+          "file": "sample.spec.ts",
+          "line": 29,
+          "column": 6,
+          "specs": [
+            {
+              "title": "waits for the rate service",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 219,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 200ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 200ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 200ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:30:39.595Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<repo>\\fixtures\\sources\\playwright-basic\\test-results\\sample-tax-waits-for-the-rate-service-desktop\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-999144227ffadc49e3ea",
+              "file": "sample.spec.ts",
+              "line": 36,
+              "column": 3
+            }
+          ],
+          "suites": [
+            {
+              "title": "currencies",
+              "file": "sample.spec.ts",
+              "line": 30,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "rounds half-even for JPY",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 2000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "desktop",
+                      "projectName": "desktop",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 0,
+                          "status": "failed",
+                          "duration": 2,
+                          "error": {
+                            "message": "TypeError: unexpected currency: XXX",
+                            "stack": "TypeError: unexpected currency: XXX\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:32:13",
+                            "location": {
+                              "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                              "column": 13,
+                              "line": 32
+                            },
+                            "snippet": "  30 |   test.describe(\"currencies\", () => {\n  31 |     test(\"rounds half-even for JPY\", () => {\n> 32 |       throw new TypeError(\"unexpected currency: XXX\"); // an error, not an assertion failure\n     |             ^\n  33 |     });\n  34 |   });\n  35 |"
+                          },
+                          "errors": [
+                            {
+                              "location": {
+                                "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                                "column": 13,
+                                "line": 32
+                              },
+                              "message": "TypeError: unexpected currency: XXX\n\n  30 |   test.describe(\"currencies\", () => {\n  31 |     test(\"rounds half-even for JPY\", () => {\n> 32 |       throw new TypeError(\"unexpected currency: XXX\"); // an error, not an assertion failure\n     |             ^\n  33 |     });\n  34 |   });\n  35 |\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:32:13"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-04T12:30:38.423Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "<repo>\\fixtures\\sources\\playwright-basic\\test-results\\sample-tax-currencies-rounds-half-even-for-JPY-desktop\\error-context.md"
+                            }
+                          ],
+                          "errorLocation": {
+                            "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                            "column": 13,
+                            "line": 32
+                          }
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "b92766bcf73bd5c029a8-38f0fac036f9ff6228ca",
+                  "file": "sample.spec.ts",
+                  "line": 31,
+                  "column": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "payments",
+          "file": "sample.spec.ts",
+          "line": 42,
+          "column": 6,
+          "specs": [
+            {
+              "title": "charges the card under load",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 2000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 19,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:47:31",
+                        "location": {
+                          "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                          "column": 31,
+                          "line": 47
+                        },
+                        "snippet": "  45 |   test(\"charges the card under load\", () => {\n  46 |     // Fails on the first attempt and passes on the retry: a deterministic retry flake.\n> 47 |     expect(test.info().retry).toBeGreaterThan(0);\n     |                               ^\n  48 |   });\n  49 |\n  50 |   test(\"settles after two timeouts\", async () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                            "column": 31,
+                            "line": 47
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  45 |   test(\"charges the card under load\", () => {\n  46 |     // Fails on the first attempt and passes on the retry: a deterministic retry flake.\n> 47 |     expect(test.info().retry).toBeGreaterThan(0);\n     |                               ^\n  48 |   });\n  49 |\n  50 |   test(\"settles after two timeouts\", async () => {\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:47:31"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:30:41.072Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<repo>\\fixtures\\sources\\playwright-basic\\test-results\\sample-payments-charges-the-card-under-load-desktop\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                        "column": 31,
+                        "line": 47
+                      }
+                    },
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-04T12:30:42.340Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-1e1208ea168969f9db82",
+              "file": "sample.spec.ts",
+              "line": 45,
+              "column": 3
+            },
+            {
+              "title": "settles after two timeouts",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 203,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 200ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 200ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 200ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:30:42.428Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<repo>\\fixtures\\sources\\playwright-basic\\test-results\\sample-payments-settles-after-two-timeouts-desktop\\error-context.md"
+                        }
+                      ]
+                    },
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 211,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 200ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 200ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 200ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-04T12:30:43.803Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<repo>\\fixtures\\sources\\playwright-basic\\test-results\\sample-payments-settles-after-two-timeouts-desktop-retry1\\error-context.md"
+                        }
+                      ]
+                    },
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 2,
+                      "startTime": "2026-12-04T12:30:45.243Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-dc7a2b99375a71d2f4a4",
+              "file": "sample.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "refunds to an expired card",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 2000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 20,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mrefund\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mdeclin\u001b[27med\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mrefund\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mdeclin\u001b[27med\"\u001b[39m\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:57:24",
+                        "location": {
+                          "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                          "column": 24,
+                          "line": 57
+                        },
+                        "snippet": "  55 |\n  56 |   test(\"refunds to an expired card\", () => {\n> 57 |     expect(\"declined\").toBe(\"refunded\"); // fails on every one of its three attempts\n     |                        ^\n  58 |   });\n  59 | });\n  60 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                            "column": 24,
+                            "line": 57
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mrefund\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mdeclin\u001b[27med\"\u001b[39m\n\n  55 |\n  56 |   test(\"refunds to an expired card\", () => {\n> 57 |     expect(\"declined\").toBe(\"refunded\"); // fails on every one of its three attempts\n     |                        ^\n  58 |   });\n  59 | });\n  60 |\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:57:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:30:45.321Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<repo>\\fixtures\\sources\\playwright-basic\\test-results\\sample-payments-refunds-to-an-expired-card-desktop\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                        "column": 24,
+                        "line": 57
+                      }
+                    },
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 26,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mrefund\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mdeclin\u001b[27med\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mrefund\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mdeclin\u001b[27med\"\u001b[39m\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:57:24",
+                        "location": {
+                          "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                          "column": 24,
+                          "line": 57
+                        },
+                        "snippet": "  55 |\n  56 |   test(\"refunds to an expired card\", () => {\n> 57 |     expect(\"declined\").toBe(\"refunded\"); // fails on every one of its three attempts\n     |                        ^\n  58 |   });\n  59 | });\n  60 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                            "column": 24,
+                            "line": 57
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mrefund\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mdeclin\u001b[27med\"\u001b[39m\n\n  55 |\n  56 |   test(\"refunds to an expired card\", () => {\n> 57 |     expect(\"declined\").toBe(\"refunded\"); // fails on every one of its three attempts\n     |                        ^\n  58 |   });\n  59 | });\n  60 |\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:57:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-04T12:30:46.503Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<repo>\\fixtures\\sources\\playwright-basic\\test-results\\sample-payments-refunds-to-an-expired-card-desktop-retry1\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                        "column": 24,
+                        "line": 57
+                      }
+                    },
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 23,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mrefund\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mdeclin\u001b[27med\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mrefund\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mdeclin\u001b[27med\"\u001b[39m\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:57:24",
+                        "location": {
+                          "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                          "column": 24,
+                          "line": 57
+                        },
+                        "snippet": "  55 |\n  56 |   test(\"refunds to an expired card\", () => {\n> 57 |     expect(\"declined\").toBe(\"refunded\"); // fails on every one of its three attempts\n     |                        ^\n  58 |   });\n  59 | });\n  60 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                            "column": 24,
+                            "line": 57
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mrefund\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mdeclin\u001b[27med\"\u001b[39m\n\n  55 |\n  56 |   test(\"refunds to an expired card\", () => {\n> 57 |     expect(\"declined\").toBe(\"refunded\"); // fails on every one of its three attempts\n     |                        ^\n  58 |   });\n  59 | });\n  60 |\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:57:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 2,
+                      "startTime": "2026-12-04T12:30:47.745Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<repo>\\fixtures\\sources\\playwright-basic\\test-results\\sample-payments-refunds-to-an-expired-card-desktop-retry2\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                        "column": 24,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-eb220308398cc656c426",
+              "file": "sample.spec.ts",
+              "line": 56,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "receipt",
+          "file": "sample.spec.ts",
+          "line": 61,
+          "column": 6,
+          "specs": [
+            {
+              "title": "fits a narrow screen",
+              "ok": true,
+              "tags": [
+                "mobile"
+              ],
+              "tests": [
+                {
+                  "timeout": 2000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:30:48.995Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 2000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 20,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:67:54",
+                        "location": {
+                          "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                          "column": 54,
+                          "line": 67
+                        },
+                        "snippet": "  65 |     // Runs in both projects, and flakes only in \"mobile\": fails there on the first attempt.\n  66 |     const { project, retry } = test.info();\n> 67 |     expect(project.name === \"mobile\" && retry === 0).toBe(false);\n     |                                                      ^\n  68 |   });\n  69 | });\n  70 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                            "column": 54,
+                            "line": 67
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  65 |     // Runs in both projects, and flakes only in \"mobile\": fails there on the first attempt.\n  66 |     const { project, retry } = test.info();\n> 67 |     expect(project.name === \"mobile\" && retry === 0).toBe(false);\n     |                                                      ^\n  68 |   });\n  69 | });\n  70 |\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:67:54"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:30:50.255Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<repo>\\fixtures\\sources\\playwright-basic\\test-results\\sample-receipt-fits-a-narrow-screen-mobile\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                        "column": 54,
+                        "line": 67
+                      }
+                    },
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-04T12:30:51.511Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                },
+                {
+                  "timeout": 2000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 23,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:67:54",
+                        "location": {
+                          "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                          "column": 54,
+                          "line": 67
+                        },
+                        "snippet": "  65 |     // Runs in both projects, and flakes only in \"mobile\": fails there on the first attempt.\n  66 |     const { project, retry } = test.info();\n> 67 |     expect(project.name === \"mobile\" && retry === 0).toBe(false);\n     |                                                      ^\n  68 |   });\n  69 | });\n  70 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                            "column": 54,
+                            "line": 67
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  65 |     // Runs in both projects, and flakes only in \"mobile\": fails there on the first attempt.\n  66 |     const { project, retry } = test.info();\n> 67 |     expect(project.name === \"mobile\" && retry === 0).toBe(false);\n     |                                                      ^\n  68 |   });\n  69 | });\n  70 |\n    at <repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts:67:54"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:30:52.748Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<repo>\\fixtures\\sources\\playwright-basic\\test-results\\sample-receipt-fits-a-narrow-screen-mobile-repeat1\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<repo>\\fixtures\\sources\\playwright-basic\\sample.spec.ts",
+                        "column": 54,
+                        "line": 67
+                      }
+                    },
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-04T12:30:53.978Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                }
+              ],
+              "id": "b92766bcf73bd5c029a8-cd3ff74ec4edb67c8461",
+              "file": "sample.spec.ts",
+              "line": 64,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T12:30:35.647Z",
+    "duration": 18471.256,
+    "expected": 3,
+    "skipped": 1,
+    "unexpected": 4,
+    "flaky": 4
+  }
+}

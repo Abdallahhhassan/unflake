@@ -2,6 +2,8 @@ packages:
   - "apps/*"
   - "packages/*"
 catalog:
+  # Only to generate the Playwright fixtures (scripts/generate-fixtures.mjs); no browsers needed.
+  "@playwright/test": ^1.65.2
   # The only XML parser core may use, and only through src/parsers/xml.ts (ADR-0006).
   "@rgrove/parse-xml": ^5.2.0
   "@biomejs/biome": ^2.6.9

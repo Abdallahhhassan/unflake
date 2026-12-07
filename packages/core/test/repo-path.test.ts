@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAbsolutePath, relativeToRepo } from "../src/parsers/repo-path.js";
+import { isAbsolutePath, relativeToRepo, resolvePath } from "../src/parsers/repo-path.js";
 
 describe("relativeToRepo", () => {
   it.each<[string, string, string, string | undefined]>([
@@ -45,6 +45,35 @@ describe("isAbsolutePath", () => {
     ["", false],
   ])("%s → %s", (path, expected) => {
     expect(isAbsolutePath(path)).toBe(expected);
+  });
+});
+
+describe("resolvePath", () => {
+  it.each<[string, string, string, string]>([
+    ["a file in the directory", "/repo/e2e", "cart.spec.ts", "/repo/e2e/cart.spec.ts"],
+    ["a file in a subdirectory", "/repo/e2e", "shop/cart.spec.ts", "/repo/e2e/shop/cart.spec.ts"],
+    ["a file beside the directory", "/repo/e2e", "../tests/a.spec.ts", "/repo/tests/a.spec.ts"],
+    [
+      "`.` segments and doubled slashes",
+      "/repo/e2e",
+      "./shop//./a.spec.ts",
+      "/repo/e2e/shop/a.spec.ts",
+    ],
+    ["a directory with a trailing slash", "/repo/e2e/", "a.spec.ts", "/repo/e2e/a.spec.ts"],
+    ["backslashes", "C:\\work\\repo", "e2e\\a.spec.ts", "C:/work/repo/e2e/a.spec.ts"],
+    ["`..` past the filesystem root", "/repo", "../../../a.spec.ts", "/a.spec.ts"],
+    ["`..` past a drive root", "C:/repo", "../../a.spec.ts", "C:/a.spec.ts"],
+    ["the filesystem root as the directory", "/", "a.spec.ts", "/a.spec.ts"],
+    ["an empty path", "/repo/e2e", "", "/repo/e2e"],
+    [
+      "an absolute POSIX path, kept as is",
+      "/repo/e2e",
+      "/elsewhere/a.spec.ts",
+      "/elsewhere/a.spec.ts",
+    ],
+    ["an absolute Windows path, kept as is", "/repo", "C:\\a\\..\\b.ts", "C:\\a\\..\\b.ts"],
+  ])("%s", (_label, directory, path, expected) => {
+    expect(resolvePath(directory, path)).toBe(expected);
   });
 });
 

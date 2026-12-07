@@ -1,7 +1,8 @@
 import { assertNever } from "../assert.js";
 import type { Attempt, AttemptOutcome, TestCaseResult, TestReport } from "../model.js";
+import { array, nonNegative, object, oneOf, parseJsonReport, string } from "./json.js";
 import { relativeToRepo } from "./repo-path.js";
-import { type ParseResult, parsed, reject, unexpected } from "./result.js";
+import { type ParseResult, reject } from "./result.js";
 
 export interface VitestJsonOptions {
   /**
@@ -26,13 +27,7 @@ export interface VitestJsonOptions {
  * - Failure messages are never copied into the result (ADR-0002).
  */
 export function parseVitestJson(text: string, options: VitestJsonOptions): ParseResult {
-  let json: unknown;
-  try {
-    json = JSON.parse(text);
-  } catch (error) {
-    return { ok: false, error: { kind: "syntax", message: String(error) } };
-  }
-  return parsed(() => readReport(json, options.repoRoot));
+  return parseJsonReport(text, (json) => readReport(json, options.repoRoot));
 }
 
 /** Statuses Vitest 5.1.2 writes for a test (`StatusMap` in its JSON reporter). */
@@ -82,7 +77,9 @@ function readTest(
   for (const [index, message] of messages.entries()) {
     string(message, `${path}.failureMessages[${index}]`);
   }
-  const durationMs = duration(test.duration, `${path}.duration`);
+  // Vitest omits `duration` for tests that never ran.
+  const durationMs =
+    test.duration === undefined ? undefined : nonNegative(test.duration, `${path}.duration`);
 
   return {
     status,
@@ -116,33 +113,3 @@ function attemptsOf(
 
 const attempt = (outcome: AttemptOutcome, durationMs: number | undefined): Attempt =>
   durationMs === undefined ? { outcome } : { outcome, durationMs };
-
-// Validation of the untrusted report. Each reader returns the value with a precise type, or
-// abandons the report naming the first value that doesn't fit.
-
-type JsonObject = Readonly<Record<string, unknown>>;
-
-const isObject = (value: unknown): value is JsonObject =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
-const object = (value: unknown, path: string): JsonObject =>
-  isObject(value) ? value : unexpected(path, "an object");
-
-const array = (value: unknown, path: string): readonly unknown[] =>
-  Array.isArray(value) ? value : unexpected(path, "an array");
-
-const string = (value: unknown, path: string): string =>
-  typeof value === "string" ? value : unexpected(path, "a string");
-
-function oneOf<const T extends string>(allowed: readonly T[], value: unknown, path: string): T {
-  const match = allowed.find((candidate) => candidate === value);
-  return match ?? unexpected(path, `one of ${allowed.map((v) => JSON.stringify(v)).join(", ")}`);
-}
-
-/** Vitest omits `duration` for tests that never ran. */
-function duration(value: unknown, path: string): number | undefined {
-  if (value === undefined) return undefined;
-  return typeof value === "number" && Number.isFinite(value) && value >= 0
-    ? value
-    : unexpected(path, "a non-negative number");
-}

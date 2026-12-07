@@ -27,8 +27,10 @@ Each milestone ends in something usable. Estimates assume part-time work.
 - [x] `feat(core)`: generic JUnit XML parser; Vitest JUnit dialect (suite path joined into the name, e.g. `checkout > applies coupon`)
 - [x] `test(fixtures)`: Vitest case that fails twice before passing. Confirmed: `failureMessages`
       holds one entry per error, not per attempt
-- [ ] `test(fixtures)` + `feat(core)`: pytest, gotestsum, Maven Surefire (`flakyFailure` /
-      `rerunFailure`) and Playwright JSON (`flaky` status), each fixture-first
+- [x] `test(fixtures)` + `feat(core)`: Playwright JSON: every attempt, per project, including
+      `test.fail()`, `repeatEach` and files that fail to load
+- [ ] `test(fixtures)` + `feat(core)`: pytest, gotestsum and Maven Surefire (`flakyFailure` /
+      `rerunFailure`), each fixture-first
 - [ ] `feat(core)`: digest format v1 (`schemaVersion`, `parserVersion`) with a schema
 - [ ] `feat(cli)`: `unflake analyze <glob>` with a table and `--json`
 - [ ] `chore`: publish `@unflake/core` 0.1.0 (drop `private`, add Changesets)

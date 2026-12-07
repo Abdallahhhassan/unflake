@@ -9,17 +9,20 @@ assume they emit.
 ```
 fixtures/
 ├─ sources/<framework>-<scenario>/   # sample suite that produces a report (generator input)
-└─ reports/<framework>/              # generated reports + provenance.json (never hand-edited)
+└─ reports/<framework>/              # generated reports + provenance (never hand-edited)
 ```
 
 ## Rules
 
-1. **Generated, never hand-written.** Run `pnpm fixtures:generate`. Commit the source, the reports
-   and `provenance.json` together.
+1. **Generated, never hand-written.** Run `pnpm fixtures:generate`, or
+   `pnpm fixtures:generate playwright` for one framework's fixtures. Commit the source, the
+   reports and their provenance together.
 2. **Provenance is automatic.** The generator records the framework version, Node version, exit
-   code and timestamp next to each report.
-3. **Scrubbed.** The repository path becomes `<repo>` and the hostname becomes `fixture-host`. The
-   generator refuses to write a report that still contains this machine's hostname or username.
+   code and timestamp next to each report: in `provenance.json`, or in
+   `<scenario>.provenance.json` where one directory holds several scenarios.
+3. **Scrubbed.** The repository path becomes `<repo>`, the path of the Node binary becomes `node`
+   and the hostname becomes `fixture-host`. The generator refuses to write a report that still
+   contains this machine's hostname or username.
 4. **Reports from users** (e.g. attached to a bug) must be minimized and anonymized first, with
    provenance written by hand in the PR.
 5. **Every parser bug gets a fixture** that reproduces it.
@@ -74,3 +77,50 @@ What the two report formats record, which drives the M1 parser design:
   repository root.
 - A run that fails only on an unhandled error looks clean in the JSON report. The Action still
   exits with the test step's own result, but Unflake can't attribute that failure from JSON.
+
+### `reports/playwright/*.json` (Playwright 1.65.2)
+
+`basic.json` is generated from
+[`sources/playwright-basic`](sources/playwright-basic/sample.spec.ts). No test opens a browser.
+It has ten tests in a `desktop` project:
+
+- a pass, an assertion failure, a skip and a thrown `TypeError`,
+- an **expected failure** (`test.fail()`) that fails, so Playwright counts it as passing,
+- a **timeout**,
+- a **retry flake**: fails on attempt 1, passes on attempt 2,
+- a flake that **times out twice** before passing on attempt 3,
+- a test that **fails all three** of its attempts,
+- a test that also runs in a `mobile` project, twice there (`repeatEach: 2`), and **flakes only
+  on mobile**.
+
+`load-error.json` is generated from
+[`sources/playwright-load-error`](sources/playwright-load-error/broken.spec.ts), where one test
+file throws while Playwright loads it.
+
+What the JSON report records:
+
+| Behavior                         | Playwright JSON                                                                                                                                     |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Retry flake                      | **Visible**: one `results` entry per attempt, each with its own `status`, `retry` and `duration`; the test's `status` is `"flaky"`                  |
+| Timeout                          | `status: "timedOut"`. Assertion failures and thrown errors are both `"failed"`                                                                      |
+| Expected failure (`test.fail()`) | `expectedStatus: "failed"`: a failed attempt is the expected end, and a pass is unexpected                                                          |
+| Projects                         | One `tests` entry per project the spec ran in, with its `projectName`; each `repeatEach` repeat is one more entry for the same project              |
+| Suite path                       | Nested `suites`, one per describe block, under one suite per file                                                                                   |
+| File                             | Relative to `config.rootDir`, an absolute path (scrubbed to `<repo>`)                                                                               |
+| A file that fails to load        | The whole run stops before any test starts: `suites` is empty, and the error is in the top-level `errors`, located in the file by its absolute path |
+| Failure output                   | Messages with ANSI color codes even with `FORCE_COLOR=0`, code snippets, stack traces, absolute paths                                               |
+
+**What this means:**
+
+- Unlike Vitest's, Playwright's report needs no reconstruction. The
+  [Playwright JSON adapter](../packages/core/src/parsers/playwright-json.ts) keeps every attempt
+  with its own duration. An attempt that ended as expected is a pass, so a `test.fail()` test that
+  fails passes. A timeout is an error rather than an assertion failure, and interrupted attempts
+  don't count, as in Playwright's own verdict. The adapter's outcome matches that verdict on
+  every test in the fixture.
+- The project leads the suite path (`["mobile", "receipt"]`), so a test that flakes in one browser
+  has its own history. The default unnamed project adds nothing, so renaming a project, or naming
+  the first one, starts fresh histories.
+- Because a file that fails to load leaves no tests at all, the adapter reports it in
+  `failedFiles`. An error with no location, or one outside the repository, can't be pinned on a
+  file and is left out; the run still fails in CI.
