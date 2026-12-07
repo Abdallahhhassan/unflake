@@ -175,6 +175,21 @@ describe("the Action", () => {
     expect(stdout).toContain("but the reports show 1 failure");
   });
 
+  it("says a plain pass in the log, without an annotation", async () => {
+    const green = join(workspace, "green");
+    await mkdir(green, { recursive: true });
+    const report = {
+      config: { rootDir: workspace },
+      suites: [{ title: "b.spec.ts", file: "b.spec.ts", specs: [spec("passes", "passed")] }],
+      errors: [],
+    };
+    await writeFile(join(green, "ok.json"), JSON.stringify(report));
+    const { code, stdout } = await action({ reports: "green/ok.json", "test-outcome": "success" });
+    expect(code).toBe(0);
+    expect(stdout).toMatch(/^Unflake: The test step passed\.\n$/m);
+    expect(stdout).not.toMatch(/^::(notice|warning|error)/m);
+  });
+
   it("without test-outcome, fails only on what the reports show", async () => {
     expect((await action({ reports: "reports/*.json" })).code).toBe(1);
     await quarantine([{ id: await idOf("breaks"), reason: "r", expires: "2027-01-15" }]);

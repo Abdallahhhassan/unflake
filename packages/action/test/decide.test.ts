@@ -18,8 +18,8 @@ const read = (complete: boolean, uncovered: number, quarantined: number): Analys
 describe("decide", () => {
   // The table in docs/adr/0008-github-action.md, row by row.
   it.each<[StepOutcome | undefined, Analysis, 0 | 1, string]>([
-    ["success", read(true, 0, 0), 0, `The test step ended with "success".`],
-    ["skipped", { read: false }, 0, `The test step ended with "skipped".`],
+    ["success", read(true, 0, 0), 0, "The test step passed."],
+    ["skipped", { read: false }, 0, "The test step was skipped."],
     ["success", read(true, 2, 0), 0, "the reports show 2 failures"],
     ["failure", { read: false }, 1, "couldn't read every report"],
     ["failure", read(false, 0, 3), 1, "couldn't read every report"],
@@ -36,7 +36,9 @@ describe("decide", () => {
     expect(decision.reason).toContain(reason);
   });
 
-  it("logs a job failed by tests as an error, and a quarantined pass as a notice", () => {
+  it("logs a job failed by tests as an error, a quarantined pass as a notice, a plain pass quietly", () => {
+    expect(decide("success", read(true, 0, 0)).level).toBe("info");
+    expect(decide("skipped", { read: false }).level).toBe("info");
     expect(decide("failure", read(true, 1, 0)).level).toBe("error");
     expect(decide("failure", read(true, 0, 1)).level).toBe("notice");
     expect(decide(undefined, read(true, 0, 0)).level).toBe("warning");

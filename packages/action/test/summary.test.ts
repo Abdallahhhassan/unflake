@@ -109,11 +109,7 @@ describe("renderSummary", () => {
 
   it("is short when nothing failed", () => {
     const digest = toDigest([{ tests: [test("a.test.ts", "adds", "passed")], failedFiles: [] }]);
-    const pass: Decision = {
-      exitCode: 0,
-      level: "notice",
-      reason: `The test step ended with "success".`,
-    };
+    const pass: Decision = { exitCode: 0, level: "info", reason: "The test step passed." };
     expect(
       renderSummary({
         digest,
@@ -124,7 +120,7 @@ describe("renderSummary", () => {
       }),
     ).toBe(
       "## Unflake\n\n1 test in 1 report: **0 failed**, 0 quarantined, 0 flaky, 1 passed, 0 skipped.\n\n" +
-        '**Pass:** The test step ended with \\"success\\"\\.\n',
+        "**Pass:** The test step passed\\.\n",
     );
   });
 
