@@ -1,19 +1,16 @@
-import { existsSync } from "node:fs";
-import { glob, readFile, stat } from "node:fs/promises";
-import { dirname, isAbsolute, join, resolve, sep } from "node:path";
+import { readFile } from "node:fs/promises";
+import { isAbsolute, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import {
   type Digest,
-  detectFormat,
   outcomeOf,
   PARSER_VERSION,
-  parseReport,
   REPORT_FORMATS,
   type ReportFormat,
-  type TestReport,
   toDigest,
 } from "@unflake/core";
-import { describeError, renderSummary } from "./render.js";
+import { describeProblem, findRepoRoot, isLostReport, loadReports } from "./load.js";
+import { renderSummary } from "./render.js";
 
 /** Where the CLI reads and writes. `main.ts` passes the real process; tests pass their own. */
 export interface Io {
@@ -89,7 +86,8 @@ export async function run(args: readonly string[], io: Io): Promise<number> {
   return analyze(patterns, io, {
     json: values.json === true,
     format,
-    repoRoot: values["repo-root"] === undefined ? gitRoot(io.cwd) : absolute(values["repo-root"]),
+    repoRoot:
+      values["repo-root"] === undefined ? findRepoRoot(io.cwd) : absolute(values["repo-root"]),
     vitestRoot: values["vitest-root"] === undefined ? undefined : absolute(values["vitest-root"]),
   });
 }
@@ -121,47 +119,23 @@ interface AnalyzeOptions {
 }
 
 async function analyze(patterns: readonly string[], io: Io, options: AnalyzeOptions) {
-  const files = await expand(patterns, io.cwd);
+  const loaded = await loadReports(patterns, { cwd: io.cwd, ...options });
+  const { files, unmatched, reports, problems } = loaded;
   if (files.length === 0) {
     io.stderr(`unflake: no files match ${patterns.join(", ")}\n`);
     return EXIT.error;
   }
-
-  const reports: TestReport[] = [];
-  let unreadable = 0;
-  for (const file of files) {
-    let text: string;
-    try {
-      text = await readFile(resolve(io.cwd, file), "utf8");
-    } catch (error) {
-      io.stderr(`unflake: couldn't open ${file}: ${(error as NodeJS.ErrnoException).code}\n`);
-      unreadable += 1;
-      continue;
-    }
-    const format = options.format ?? detectFormat(text);
-    if (format === undefined) {
-      io.stderr(`unflake: skipped ${file}: not a test report Unflake can read\n`);
-      continue;
-    }
-    const result = parseReport(text, format, {
-      repoRoot: options.repoRoot,
-      ...(options.vitestRoot === undefined ? {} : { vitestRoot: options.vitestRoot }),
-    });
-    if (!result.ok) {
-      io.stderr(`unflake: couldn't read ${file} as ${format}: ${describeError(result.error)}\n`);
-      unreadable += 1;
-      continue;
-    }
-    reports.push(result.report);
-  }
+  for (const pattern of unmatched) io.stderr(`unflake: no files match ${pattern}\n`);
+  for (const problem of problems) io.stderr(`unflake: ${describeProblem(problem)}\n`);
+  const lost = unmatched.length > 0 || problems.some(isLostReport);
 
   if (reports.length > 0) {
     const digest = toDigest(reports);
     io.stdout(
       options.json ? `${JSON.stringify(digest, null, 2)}\n` : renderSummary(digest, reports.length),
     );
-    if (unreadable === 0) return hasFailures(digest) ? EXIT.failed : EXIT.ok;
-  } else if (unreadable === 0) {
+    if (!lost) return hasFailures(digest) ? EXIT.failed : EXIT.ok;
+  } else if (!lost) {
     io.stderr("unflake: none of the files is a test report Unflake can read\n");
   }
   return EXIT.error;
@@ -170,26 +144,6 @@ async function analyze(patterns: readonly string[], io: Io, options: AnalyzeOpti
 const hasFailures = (digest: Digest) =>
   digest.failedFiles.length > 0 ||
   digest.tests.some((test) => outcomeOf(test.attempts) === "failed");
-
-/** Files matching any of the patterns, each once, sorted so output doesn't depend on the OS. */
-async function expand(patterns: readonly string[], cwd: string): Promise<string[]> {
-  const files = new Set<string>();
-  for (const pattern of patterns) {
-    for await (const path of glob(pattern, { cwd })) {
-      // Forward slashes on every OS, so messages and their order match across platforms.
-      if ((await stat(resolve(cwd, path))).isFile()) files.add(path.split(sep).join("/"));
-    }
-  }
-  return [...files].sort();
-}
-
-/** The nearest directory at or above `cwd` with a `.git`, or `cwd` itself. */
-function gitRoot(cwd: string): string {
-  for (let dir = resolve(cwd); ; dir = dirname(dir)) {
-    if (existsSync(join(dir, ".git"))) return dir;
-    if (dirname(dir) === dir) return resolve(cwd);
-  }
-}
 
 async function cliVersion(): Promise<string> {
   const manifest = await readFile(new URL("../package.json", import.meta.url), "utf8");

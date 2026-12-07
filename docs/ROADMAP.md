@@ -39,9 +39,12 @@ Each milestone ends in something usable. Estimates assume part-time work.
 
 ## M2: GitHub Action (weeks 2–3)
 
-- [ ] Action parses reports, writes a job summary, honors a local quarantine file
-- [ ] Fail-open behavior with tests
-- [ ] Dogfood: this repository's CI runs the Action on its own JUnit output
+- [x] Action parses reports, writes a job summary, honors a local quarantine file with expiring
+      entries ([ADR-0008](adr/0008-github-action.md))
+- [x] Fail-open behavior with tests: one pure decision table, property-tested; the entry point
+      fails open even when Unflake's own code can't load
+- [ ] Dogfood: this repository's CI runs the Action on its own test reports
+- [ ] Release: bundle the Action into one file and tag `v0`, so other repositories can use it
 
 ## M3: Hosted history (weeks 3–5)
 

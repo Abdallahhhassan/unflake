@@ -1,0 +1,38 @@
+name: Unflake
+description: >-
+  Says which failed tests are flaky, in the job summary, and can keep quarantined tests from
+  failing the job. Fails open.
+branding:
+  icon: check-circle
+  color: green
+
+# The contract is docs/adr/0008-github-action.md.
+inputs:
+  reports:
+    description: >-
+      Test reports to read: files or globs, one per line, relative to the workspace. JUnit XML
+      (any framework), Vitest JSON or JUnit, and Playwright JSON are recognized by content.
+    required: true
+  test-outcome:
+    description: >-
+      The test step's outcome, from steps.<id>.outcome. Needed to quarantine. Without it Unflake
+      only fails the job when the reports show a failure.
+    required: false
+  quarantine-file:
+    description: >-
+      The quarantine list. Defaults to .github/unflake-quarantine.json, which may be absent.
+    required: false
+
+outputs:
+  failed:
+    description: Failed tests no quarantine entry covers, plus files that failed outside any test.
+  quarantined:
+    description: Failed tests a quarantine entry covers.
+  flaky:
+    description: Tests that failed, then passed, in this run.
+  digest-path:
+    description: Path of the run's digest (docs/adr/0007-digest-format.md).
+
+runs:
+  using: node24
+  main: dist/index.js

@@ -1,0 +1,27 @@
+{
+  "name": "@unflake/action",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Unflake GitHub Action: a job summary of failed and flaky tests, and a quarantine gate that fails open.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@unflake/cli": "workspace:*",
+    "@unflake/core": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
+    "test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "fast-check": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

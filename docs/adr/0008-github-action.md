@@ -53,6 +53,10 @@ say:
 | empty or unknown     | a failure that no active entry covers       | 1: trust the reports                   |
 | empty or unknown     | anything else                               | 0, with a warning that it only reports |
 
+"Not all read" includes a line of `reports` that matches no file. List one line per expected
+report: a runner that stops at the first failing package never writes the later reports, and
+their tests mustn't count as quarantined just because they're missing.
+
 A file that fails outside any test, such as a test file that doesn't load, is never covered:
 nothing in it ran. Any error inside the Action, including one while loading its own code, leads
 to the same exit code as an unreadable report.
