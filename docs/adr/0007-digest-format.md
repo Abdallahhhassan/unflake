@@ -1,6 +1,6 @@
 # 0007. Describe a run in a versioned JSON digest (v1)
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-07
 
 ## Context

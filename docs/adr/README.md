@@ -11,7 +11,7 @@ consequences. See [ADR-0001](0001-record-architecture-decisions.md) for why we k
 | [0004](0004-durable-object-per-repository.md)         | One Durable Object per repository as the single writer         | Proposed |
 | [0005](0005-test-identity.md)                         | Identify a test by a hash of its normalized identity           | Accepted |
 | [0006](0006-xml-parser.md)                            | Parse XML reports with `@rgrove/parse-xml`, behind one adapter | Accepted |
-| [0007](0007-digest-format.md)                         | Describe a run in a versioned JSON digest (v1)                 | Proposed |
+| [0007](0007-digest-format.md)                         | Describe a run in a versioned JSON digest (v1)                 | Accepted |
 
 ## Writing a new ADR
 
