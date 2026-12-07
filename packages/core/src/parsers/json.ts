@@ -1,19 +1,23 @@
 import type { TestReport } from "../model.js";
-import { type ParseError, type ParseResult, parsed, unexpected } from "./result.js";
+import { type Checked, type ParseError, type ParseResult, parsed, unexpected } from "./result.js";
 
 // Reading untrusted JSON reports. Each reader returns the value with a precise type, or abandons
 // the report naming the first value that doesn't fit by its path, e.g. `$.suites[0].title`.
 
 /** Parses `text` as JSON, then reads the report out of it with `read`. */
 export function parseJsonReport(text: string, read: (json: unknown) => TestReport): ParseResult {
-  let json: unknown;
+  const json = parseJson(text);
+  return json.ok ? parsed(() => read(json.value)) : json;
+}
+
+/** Parses untrusted `text` as JSON. A syntax error quotes none of the text. */
+export function parseJson(text: string): Checked<unknown> {
   try {
-    json = JSON.parse(text);
+    return { ok: true, value: JSON.parse(text) };
   } catch (error) {
     if (!(error instanceof SyntaxError)) throw error;
     return { ok: false, error: syntaxError(error.message) };
   }
-  return parsed(() => read(json));
 }
 
 /**
@@ -60,6 +64,12 @@ export function oneOf<const T extends string>(
   const match = allowed.find((candidate) => candidate === value);
   return match ?? unexpected(path, `one of ${allowed.map((v) => JSON.stringify(v)).join(", ")}`);
 }
+
+/** A count such as a run attempt: a whole number from 1. */
+export const positiveInteger = (value: unknown, path: string): number =>
+  typeof value === "number" && Number.isSafeInteger(value) && value >= 1
+    ? value
+    : unexpected(path, "a positive integer");
 
 /** A duration or other count: finite and not negative. */
 export const nonNegative = (value: unknown, path: string): number =>
