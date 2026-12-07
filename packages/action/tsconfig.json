@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    // The Action is an I/O edge: it reads files and talks to the runner. Logic stays in core.
+    "types": ["node"]
+  },
+  "include": ["src"]
+}
