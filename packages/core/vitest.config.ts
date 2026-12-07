@@ -1,14 +1,14 @@
 import { defineConfig } from "vitest/config";
 
-// In CI we also emit JUnit XML: it is uploaded as an artifact today and becomes
-// Unflake's own dogfooding input once the GitHub Action exists (milestone M2).
+// In CI we also write JUnit XML and Vitest JSON. CI runs the Unflake Action on the JSON
+// (dogfooding) and uploads both as an artifact.
 const isCI = process.env.CI === "true";
 
 export default defineConfig({
   test: {
     include: ["test/**/*.test.ts"],
-    reporters: isCI ? ["default", "junit"] : ["default"],
-    outputFile: { junit: "test-results/junit.xml" },
+    reporters: isCI ? ["default", "junit", "json"] : ["default"],
+    outputFile: { junit: "test-results/junit.xml", json: "test-results/report.json" },
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts"],

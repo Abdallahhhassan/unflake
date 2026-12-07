@@ -43,7 +43,8 @@ Each milestone ends in something usable. Estimates assume part-time work.
       entries ([ADR-0008](adr/0008-github-action.md))
 - [x] Fail-open behavior with tests: one pure decision table, property-tested; the entry point
       fails open even when Unflake's own code can't load
-- [ ] Dogfood: this repository's CI runs the Action on its own test reports
+- [x] Dogfood: this repository's CI runs the Action on its own Vitest JSON reports and shows the
+      job summary
 - [ ] Release: bundle the Action into one file and tag `v0`, so other repositories can use it
 
 ## M3: Hosted history (weeks 3–5)
