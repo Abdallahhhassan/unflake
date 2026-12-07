@@ -20,8 +20,11 @@ export type Analysis =
 
 export interface Decision {
   readonly exitCode: 0 | 1;
-  /** How to log `reason`: an error when the job fails because of tests. */
-  readonly level: "notice" | "warning" | "error";
+  /**
+   * How to log `reason`: an error when the job fails because of tests, and a plain log line,
+   * not an annotation, when there's nothing to tell, so green runs stay free of annotations.
+   */
+  readonly level: "info" | "notice" | "warning" | "error";
   readonly reason: string;
 }
 
@@ -45,7 +48,11 @@ export function decide(outcome: StepOutcome | undefined, analysis: Analysis): De
               `The test step didn't fail, but the reports show ${plural(uncovered, "failure")}. ` +
               "Are they left over from an earlier run?",
           }
-        : { exitCode: 0, level: "notice", reason: `The test step ended with "${outcome}".` };
+        : {
+            exitCode: 0,
+            level: "info",
+            reason: outcome === "success" ? "The test step passed." : "The test step was skipped.",
+          };
     case "cancelled":
       return { exitCode: 1, level: "error", reason: "The test step was cancelled." };
     case "failure":

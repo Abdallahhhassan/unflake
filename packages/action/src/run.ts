@@ -92,7 +92,11 @@ async function analyze(runtime: Runtime, outcome: StepOutcome | undefined): Prom
     const text = renderLog(digest, loaded.reports.length);
     stdout(group("Unflake: failed and flaky tests", verbatim(text, runtime.token)));
   }
-  stdout(annotation(decision.level, decision.reason));
+  stdout(
+    decision.level === "info"
+      ? `Unflake: ${decision.reason}\n`
+      : annotation(decision.level, decision.reason),
+  );
 
   const digestPath = join(env.RUNNER_TEMP || cwd, DIGEST_FILE);
   await writeFile(digestPath, `${JSON.stringify(digest)}\n`);
