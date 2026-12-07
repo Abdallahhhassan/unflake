@@ -1,3 +1,13 @@
+export {
+  type Digest,
+  type DigestResult,
+  type DigestTest,
+  mergeReports,
+  PARSER_VERSION,
+  type RunMetadata,
+  readDigest,
+  toDigest,
+} from "./digest.js";
 export { normalizeIdentity, type TestId, testIdOf } from "./identity.js";
 export type {
   Attempt,

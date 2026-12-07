@@ -49,15 +49,26 @@ export function unexpected(path: string, expected: string): never {
   return reject({ kind: "shape", path, expected });
 }
 
+/** A value read from untrusted input, or why it couldn't be. */
+export type Checked<T> =
+  | { readonly ok: true; readonly value: T }
+  | { readonly ok: false; readonly error: ParseError };
+
 /**
- * Runs `read` and returns its report, or the reason it called `reject`. Any other exception is a
- * bug, not a bad report, so it propagates.
+ * Runs `read` and returns its value, or the reason it called `reject`. Any other exception is a
+ * bug, not bad input, so it propagates.
  */
-export function parsed(read: () => TestReport): ParseResult {
+export function checked<T>(read: () => T): Checked<T> {
   try {
-    return { ok: true, report: read() };
+    return { ok: true, value: read() };
   } catch (error) {
     if (error instanceof ReportError) return { ok: false, error: error.detail };
     throw error;
   }
+}
+
+/** {@link checked} for a parser: runs `read` and returns its report or the reason it rejected. */
+export function parsed(read: () => TestReport): ParseResult {
+  const result = checked(read);
+  return result.ok ? { ok: true, report: result.value } : result;
 }
