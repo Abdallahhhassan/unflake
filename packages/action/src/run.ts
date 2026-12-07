@@ -66,8 +66,10 @@ async function analyze(runtime: Runtime, outcome: StepOutcome | undefined): Prom
   if (patterns.length === 0) throw new Error("the reports input names no files");
 
   const loaded = await loadReports(patterns, { cwd, repoRoot: env.GITHUB_WORKSPACE || cwd });
-  const problems = loaded.problems.map(describeProblem);
-  if (loaded.files.length === 0) problems.push(`no files match ${patterns.join(", ")}`);
+  const problems = [
+    ...loaded.unmatched.map((pattern) => `no files match ${pattern}`),
+    ...loaded.problems.map(describeProblem),
+  ];
   const quarantine = await loadQuarantine(runtime, problems);
 
   const digest = toDigest(loaded.reports, runMetadata(env));
@@ -77,7 +79,9 @@ async function analyze(runtime: Runtime, outcome: StepOutcome | undefined): Prom
       ? { read: false }
       : {
           read: true,
-          complete: !loaded.problems.some(isLostReport),
+          // A line that matches nothing is a report that's missing, perhaps because its tests
+          // never ran, and those can't be known to be quarantined.
+          complete: loaded.unmatched.length === 0 && !loaded.problems.some(isLostReport),
           uncovered: sorted.failed.length + sorted.failedFiles.length,
           quarantined: sorted.quarantined.length,
         };

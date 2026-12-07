@@ -157,6 +157,18 @@ describe("the Action", () => {
     );
   });
 
+  it("doesn't when a line of reports matches nothing, since those tests may not have run", async () => {
+    await quarantine([{ id: await idOf("breaks"), reason: "see #7", expires: "2027-01-15" }]);
+    const { code, stdout } = await action({
+      reports: "reports/*.json\npackages/cli/test-results/*.json",
+      "test-outcome": "failure",
+    });
+    expect(code).toBe(1);
+    expect(stdout).toContain(
+      "::warning title=Unflake::no files match packages/cli/test-results/*.json\n",
+    );
+  });
+
   it("never fails a job whose tests passed", async () => {
     const { code, stdout } = await action({ reports: "reports/*.json", "test-outcome": "success" });
     expect(code).toBe(0);

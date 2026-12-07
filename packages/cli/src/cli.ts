@@ -119,13 +119,15 @@ interface AnalyzeOptions {
 }
 
 async function analyze(patterns: readonly string[], io: Io, options: AnalyzeOptions) {
-  const { files, reports, problems } = await loadReports(patterns, { cwd: io.cwd, ...options });
+  const loaded = await loadReports(patterns, { cwd: io.cwd, ...options });
+  const { files, unmatched, reports, problems } = loaded;
   if (files.length === 0) {
     io.stderr(`unflake: no files match ${patterns.join(", ")}\n`);
     return EXIT.error;
   }
+  for (const pattern of unmatched) io.stderr(`unflake: no files match ${pattern}\n`);
   for (const problem of problems) io.stderr(`unflake: ${describeProblem(problem)}\n`);
-  const lost = problems.some(isLostReport);
+  const lost = unmatched.length > 0 || problems.some(isLostReport);
 
   if (reports.length > 0) {
     const digest = toDigest(reports);

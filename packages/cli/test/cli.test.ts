@@ -75,6 +75,19 @@ describe("unflake analyze", () => {
     expect(code).toBe(2);
   });
 
+  it("exits 2 when one of several patterns matches nothing, after summarizing the rest", async () => {
+    const { code, stdout, stderr } = await cli(
+      "analyze",
+      "playwright.json",
+      "out/*.xml",
+      "--repo-root",
+      root,
+    );
+    expect(stderr).toBe("unflake: no files match out/*.xml\n");
+    expect(stdout).toMatch(/^Read 1 report: 11 tests/);
+    expect(code).toBe(2);
+  });
+
   it("prints the digest with --json", async () => {
     const { code, stdout } = await cli("analyze", "playwright.json", "--json", "--repo-root", root);
     const result = readDigest(stdout);

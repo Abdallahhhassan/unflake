@@ -35,6 +35,11 @@ export type LoadProblem =
 export interface Loaded {
   /** Every file the patterns matched, relative to `cwd`, with forward slashes, sorted. */
   readonly files: readonly string[];
+  /**
+   * Patterns that matched no file. When each pattern names an expected report, an unmatched one
+   * means tests that may not have run, which a gate must not mistake for tests that passed.
+   */
+  readonly unmatched: readonly string[];
   readonly reports: readonly TestReport[];
   readonly problems: readonly LoadProblem[];
 }
@@ -44,7 +49,7 @@ export async function loadReports(
   patterns: readonly string[],
   options: LoadOptions,
 ): Promise<Loaded> {
-  const files = await expand(patterns, options.cwd);
+  const { files, unmatched } = await expand(patterns, options.cwd);
   const reports: TestReport[] = [];
   const problems: LoadProblem[] = [];
   for (const file of files) {
@@ -67,7 +72,7 @@ export async function loadReports(
     if (result.ok) reports.push(result.report);
     else problems.push({ kind: "unparsable", file, format, error: result.error });
   }
-  return { files, reports, problems };
+  return { files, unmatched, reports, problems };
 }
 
 /** Whether a problem means a report was lost, rather than a file that was never a report. */
@@ -99,17 +104,24 @@ export function findRepoRoot(cwd: string): string {
  * Everything but directories matching any of the patterns, each once, sorted so output doesn't
  * depend on the OS. Links are kept: a broken one is reported when it can't be read.
  */
-async function expand(patterns: readonly string[], cwd: string): Promise<string[]> {
+async function expand(
+  patterns: readonly string[],
+  cwd: string,
+): Promise<{ files: string[]; unmatched: string[] }> {
   const files = new Set<string>();
+  const unmatched: string[] = [];
   for (const pattern of patterns) {
+    let matched = false;
     for await (const entry of glob(pattern, { cwd, withFileTypes: true })) {
       if (entry.isDirectory()) continue;
       // Forward slashes on every OS, so messages and their order match across platforms.
       const path = relative(cwd, join(entry.parentPath, entry.name));
       files.add(path.split(sep).join("/"));
+      matched = true;
     }
+    if (!matched) unmatched.push(pattern);
   }
-  return [...files].sort();
+  return { files: [...files].sort(), unmatched };
 }
 
 const errorCode = (error: unknown): string =>
