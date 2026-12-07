@@ -8,7 +8,7 @@ export {
   readDigest,
   toDigest,
 } from "./digest.js";
-export { normalizeIdentity, type TestId, testIdOf } from "./identity.js";
+export { isTestId, normalizeIdentity, type TestId, testIdOf } from "./identity.js";
 export type {
   Attempt,
   AttemptOutcome,
@@ -30,3 +30,15 @@ export { type PlaywrightJsonOptions, parsePlaywrightJson } from "./parsers/playw
 export type { ParseError, ParseResult } from "./parsers/result.js";
 export { parseVitestJson, type VitestJsonOptions } from "./parsers/vitest-json.js";
 export { parseVitestJunit, type VitestJunitOptions } from "./parsers/vitest-junit.js";
+export {
+  type IsoDate,
+  isIsoDate,
+  NO_QUARANTINE,
+  type Quarantine,
+  type QuarantinedTest,
+  type QuarantineEntry,
+  type QuarantineResult,
+  readQuarantine,
+  type Triage,
+  triage,
+} from "./quarantine.js";

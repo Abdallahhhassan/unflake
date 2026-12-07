@@ -3,15 +3,16 @@
 Short documents that capture one significant decision each: the context, the decision, and its
 consequences. See [ADR-0001](0001-record-architecture-decisions.md) for why we keep them.
 
-| ADR                                                   | Title                                                          | Status   |
-| ----------------------------------------------------- | -------------------------------------------------------------- | -------- |
-| [0001](0001-record-architecture-decisions.md)         | Record architecture decisions                                  | Accepted |
-| [0002](0002-parse-reports-on-the-client.md)           | Parse test reports on the client; ingest normalized digests    | Accepted |
-| [0003](0003-authenticate-uploads-with-github-oidc.md) | Authenticate CI uploads with GitHub Actions OIDC               | Proposed |
-| [0004](0004-durable-object-per-repository.md)         | One Durable Object per repository as the single writer         | Proposed |
-| [0005](0005-test-identity.md)                         | Identify a test by a hash of its normalized identity           | Accepted |
-| [0006](0006-xml-parser.md)                            | Parse XML reports with `@rgrove/parse-xml`, behind one adapter | Accepted |
-| [0007](0007-digest-format.md)                         | Describe a run in a versioned JSON digest (v1)                 | Accepted |
+| ADR                                                   | Title                                                                   | Status   |
+| ----------------------------------------------------- | ----------------------------------------------------------------------- | -------- |
+| [0001](0001-record-architecture-decisions.md)         | Record architecture decisions                                           | Accepted |
+| [0002](0002-parse-reports-on-the-client.md)           | Parse test reports on the client; ingest normalized digests             | Accepted |
+| [0003](0003-authenticate-uploads-with-github-oidc.md) | Authenticate CI uploads with GitHub Actions OIDC                        | Proposed |
+| [0004](0004-durable-object-per-repository.md)         | One Durable Object per repository as the single writer                  | Proposed |
+| [0005](0005-test-identity.md)                         | Identify a test by a hash of its normalized identity                    | Accepted |
+| [0006](0006-xml-parser.md)                            | Parse XML reports with `@rgrove/parse-xml`, behind one adapter          | Accepted |
+| [0007](0007-digest-format.md)                         | Describe a run in a versioned JSON digest (v1)                          | Accepted |
+| [0008](0008-github-action.md)                         | Gate the job in an Action that fails open, with a local quarantine file | Proposed |
 
 ## Writing a new ADR
 
