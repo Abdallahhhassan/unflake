@@ -1,6 +1,6 @@
 # 0008. Gate the job in a GitHub Action that fails open, with a local quarantine file
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-07
 
 ## Context
