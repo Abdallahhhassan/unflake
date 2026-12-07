@@ -7,9 +7,13 @@ declare const testIdBrand: unique symbol;
  * A test's stable ID: 32 lowercase hex characters (128 bits of SHA-256).
  *
  * The same test gets the same ID across runs, machines, operating systems and report formats,
- * so history can be keyed by it. Only {@link testIdOf} makes one.
+ * so history can be keyed by it. {@link testIdOf} makes one; {@link isTestId} checks text that
+ * claims to be one.
  */
 export type TestId = string & { readonly [testIdBrand]: true };
+
+/** Whether `value` has the shape of a test ID. It can't say whether any test has that ID. */
+export const isTestId = (value: string): value is TestId => /^[0-9a-f]{32}$/.test(value);
 
 /**
  * Prefix hashed into every ID. Changing any normalization rule or the key layout changes IDs and
