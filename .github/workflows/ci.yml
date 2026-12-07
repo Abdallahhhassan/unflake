@@ -43,16 +43,30 @@ jobs:
 
       # Packages import each other's build output (dist/), so build before typechecking.
       - name: Build
+        id: build
         run: pnpm build
 
       - name: Typecheck
         run: pnpm typecheck
 
       - name: Test
+        id: test
         run: pnpm test
 
-      # JUnit reports from our own tests: today an artifact, from M2 on the input
-      # for dogfooding the Unflake Action on this repository.
+      # Dogfooding: the Unflake Action, built from this checkout, reads our own test reports and
+      # writes the job summary. The test step doesn't continue on error, so a failure fails the
+      # job whatever Unflake decides: nothing here is quarantined, and the gate is tested in
+      # packages/action. One line per expected report (docs/adr/0008-github-action.md).
+      - name: Unflake
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: ./packages/action
+        with:
+          reports: |
+            packages/core/test-results/report.json
+            packages/cli/test-results/report.json
+            packages/action/test-results/report.json
+          test-outcome: ${{ steps.test.outcome }}
+
       - name: Upload test reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v6
