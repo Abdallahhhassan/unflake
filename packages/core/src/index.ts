@@ -18,6 +18,13 @@ export type {
   TestReport,
 } from "./model.js";
 export { outcomeOf, type RunSummary, summarize } from "./outcome.js";
+export {
+  detectFormat,
+  parseReport,
+  REPORT_FORMATS,
+  type ReportFormat,
+  type ReportOptions,
+} from "./parsers/detect.js";
 export { type JunitXmlOptions, parseJunitXml } from "./parsers/junit.js";
 export { type PlaywrightJsonOptions, parsePlaywrightJson } from "./parsers/playwright-json.js";
 export type { ParseError, ParseResult } from "./parsers/result.js";
