@@ -33,7 +33,8 @@ Each milestone ends in something usable. Estimates assume part-time work.
       `rerunFailure`), each fixture-first
 - [x] `feat(core)`: digest format v1 (`schemaVersion`, `parserVersion`), validated by `readDigest`
       ([ADR-0007](adr/0007-digest-format.md))
-- [ ] `feat(cli)`: `unflake analyze <glob>` with a table and `--json`
+- [x] `feat(cli)`: `unflake analyze <glob>`: detects each report's format, prints failed and
+      flaky tests by file, or the digest with `--json`; exit codes 0/1/2
 - [ ] `chore`: publish `@unflake/core` 0.1.0 (drop `private`, add Changesets)
 
 ## M2: GitHub Action (weeks 2–3)

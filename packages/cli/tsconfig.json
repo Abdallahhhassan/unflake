@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    // The CLI is the I/O edge: it reads files and writes to the terminal. Logic stays in core.
+    "types": ["node"]
+  },
+  "include": ["src"]
+}
