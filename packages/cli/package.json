@@ -5,6 +5,12 @@
   "description": "Unflake on the command line: which tests failed, and which were flaky, in your test reports.",
   "license": "MIT",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "bin": {
     "unflake": "./dist/main.js"
   },
