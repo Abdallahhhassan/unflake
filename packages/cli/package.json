@@ -1,0 +1,31 @@
+{
+  "name": "@unflake/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Unflake on the command line: which tests failed, and which were flaky, in your test reports.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "unflake": "./dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@unflake/core": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
+    "test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

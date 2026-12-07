@@ -16,7 +16,7 @@
     "lint:ci": "biome ci .",
     "format": "biome check --write .",
     "fixtures:generate": "node scripts/generate-fixtures.mjs",
-    "check": "pnpm lint && pnpm typecheck && pnpm test"
+    "check": "pnpm lint && pnpm build && pnpm typecheck && pnpm test"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

@@ -41,6 +41,10 @@ jobs:
       - name: Lint and format
         run: pnpm lint:ci
 
+      # Packages import each other's build output (dist/), so build before typechecking.
+      - name: Build
+        run: pnpm build
+
       - name: Typecheck
         run: pnpm typecheck
 
