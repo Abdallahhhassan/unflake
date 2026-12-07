@@ -14,6 +14,26 @@ export function relativeToRepo(repoRoot: string, path: string): string | undefin
   return file.slice(prefix.length);
 }
 
+/**
+ * `path` resolved against the absolute `directory`, with `/` separators: `.` segments and empty
+ * ones are dropped, and `..` removes the segment before it, but never the root. An absolute
+ * `path` is returned unchanged.
+ *
+ * Reports give paths relative to a directory of their own, such as Playwright's `rootDir`, and a
+ * project's tests can sit beside it (`../tests/a.spec.ts`). Test identities keep `..` as written
+ * (ADR-0005), so it has to be resolved here.
+ */
+export function resolvePath(directory: string, path: string): string {
+  if (isAbsolutePath(path)) return path;
+  const segments = withoutTrailingSlashes(directory).split(/[\\/]/);
+  for (const segment of path.split(/[\\/]/)) {
+    if (segment === "" || segment === ".") continue;
+    if (segment !== "..") segments.push(segment);
+    else if (segments.length > 1) segments.pop();
+  }
+  return segments.length === 1 ? `${segments[0]}/` : segments.join("/");
+}
+
 /** Whether `path` is absolute on POSIX (`/a`) or Windows (`C:\a`, `C:/a`, `\\server\a`). */
 export const isAbsolutePath = (path: string): boolean => /^(?:[A-Za-z]:)?[\\/]/.test(path);
 

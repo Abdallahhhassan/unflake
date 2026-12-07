@@ -1,0 +1,102 @@
+{
+  "config": {
+    "argv": [
+      "node",
+      "<repo>\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "fixtures/sources/playwright-load-error/playwright.config.ts",
+      "--reporter=list,json"
+    ],
+    "configFile": "<repo>\\fixtures\\sources\\playwright-load-error\\playwright.config.ts",
+    "rootDir": "<repo>/fixtures/sources/playwright-load-error",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<repo>/fixtures/sources/playwright-load-error/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "<repo>/fixtures/sources/playwright-load-error",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<repo>\\fixtures\\sources\\playwright-load-error\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "name": "",
+        "testDir": "<repo>\\fixtures\\sources\\playwright-load-error",
+        "snapshotDir": "<repo>\\fixtures\\sources\\playwright-load-error",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {},
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "Error: cannot reach the config service",
+      "stack": "Error: cannot reach the config service\n    at readSettings (<repo>\\fixtures\\sources\\playwright-load-error\\broken.spec.ts:8:9)\n    at <repo>\\fixtures\\sources\\playwright-load-error\\broken.spec.ts:11:1",
+      "location": {
+        "file": "<repo>\\fixtures\\sources\\playwright-load-error\\broken.spec.ts",
+        "column": 9,
+        "line": 8
+      },
+      "snippet": "   at broken.spec.ts:8\n\n   6 |\n   7 | function readSettings() {\n>  8 |   throw new Error(\"cannot reach the config service\");\n     |         ^\n   9 | }\n  10 |\n  11 | readSettings();"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-04T12:30:55.693Z",
+    "duration": 239.80099999999993,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

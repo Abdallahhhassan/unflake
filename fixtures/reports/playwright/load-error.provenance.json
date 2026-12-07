@@ -1,0 +1,12 @@
+{
+  "generator": "scripts/generate-fixtures.mjs",
+  "source": "fixtures/sources/playwright-load-error",
+  "framework": "playwright",
+  "frameworkVersion": "1.65.2",
+  "node": "v24.18.0",
+  "frameworkExitCode": 1,
+  "generatedAt": "2026-12-04T12:30:55.987Z",
+  "reports": [
+    "fixtures/reports/playwright/load-error.json"
+  ]
+}
