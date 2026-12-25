@@ -13,6 +13,7 @@ consequences. See [ADR-0001](0001-record-architecture-decisions.md) for why we k
 | [0006](0006-xml-parser.md)                            | Parse XML reports with `@rgrove/parse-xml`, behind one adapter          | Accepted |
 | [0007](0007-digest-format.md)                         | Describe a run in a versioned JSON digest (v1)                          | Accepted |
 | [0008](0008-github-action.md)                         | Gate the job in an Action that fails open, with a local quarantine file | Accepted |
+| [0009](0009-release-the-action-as-a-bundle.md)        | Release the Action as a bundle, on tags rather than on `main`           | Proposed |
 
 ## Writing a new ADR
 

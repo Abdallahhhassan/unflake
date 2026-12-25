@@ -6,7 +6,7 @@ branding:
   icon: check-circle
   color: green
 
-# The contract is docs/adr/0008-github-action.md.
+# The contract is docs/adr/0008-github-action.md in the source repository.
 inputs:
   reports:
     description: >-
@@ -35,4 +35,4 @@ outputs:
 
 runs:
   using: node24
-  main: dist/index.js
+  main: dist/index.mjs

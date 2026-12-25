@@ -1,7 +1,7 @@
-// The Action's entry point (action.yml). Everything that could fail to load, such as a missing
-// build of a dependency, is imported dynamically, so that even then the Action fails open: it
-// exits as the test step did (docs/adr/0008-github-action.md). The two modules imported here
-// import nothing themselves.
+// The Action's entry point, bundled into the file action.yml runs (build.mjs). Everything else is
+// imported dynamically, and the bundle keeps that lazy, so that even if its setup code throws the
+// Action fails open: it exits as the test step did (docs/adr/0008-github-action.md). The two
+// modules imported here import nothing themselves.
 import { exitWithoutAnalysis } from "./decide.js";
 import { annotation } from "./runner.js";
 

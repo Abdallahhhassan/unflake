@@ -45,7 +45,9 @@ Each milestone ends in something usable. Estimates assume part-time work.
       fails open even when Unflake's own code can't load
 - [x] Dogfood: this repository's CI runs the Action on its own Vitest JSON reports and shows the
       job summary
-- [ ] Release: bundle the Action into one file and tag `v0`, so other repositories can use it
+- [x] Bundle the Action into one file, and a workflow that releases it as a tag
+      ([ADR-0009](adr/0009-release-the-action-as-a-bundle.md))
+- [ ] Release: run that workflow for 0.1.0, so other repositories can use `v0`
 
 ## M3: Hosted history (weeks 3–5)
 
