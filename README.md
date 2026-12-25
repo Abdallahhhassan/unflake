@@ -18,6 +18,7 @@ tests without hiding real failures.
 | ------------------------ | ------------------------------------------------------------------------------- |
 | JUnit XML, any framework | Failures, errors and skips per test case                                        |
 | Vitest JUnit             | The same, with the suite path split back out of the test name                   |
+| pytest JUnit             | Reruns by pytest-rerunfailures or flaky, files that fail to import              |
 | Vitest JSON              | Retries: a test that passed after failing (`--retry`)                           |
 | Playwright JSON          | Every attempt per project, `test.fail()`, `repeatEach`, files that fail to load |
 
@@ -108,15 +109,15 @@ stop trusting red builds, until a real regression gets re-run onto `main`. Unfla
 
 ## Repository layout
 
-| Path                                 | Contents                                                      | Status             |
-| ------------------------------------ | ------------------------------------------------------------- | ------------------ |
-| [`packages/core`](packages/core)     | Pure domain logic: parsers, test identity, digest, quarantine | Built (M1)         |
-| [`packages/cli`](packages/cli)       | `unflake analyze` for local report files                      | Built (M1)         |
-| [`packages/action`](packages/action) | GitHub Action: job summary, quarantine gate, fails open       | Built (M2)         |
-| `apps/api`                           | Cloudflare Workers + Durable Objects backend                  | M3                 |
-| `apps/web`                           | Dashboard                                                     | M3                 |
-| [`fixtures/`](fixtures)              | Real test reports with provenance, used as parser inputs      | Vitest, Playwright |
-| [`docs/`](docs)                      | Product, architecture, ADRs, roadmap                          | Ongoing            |
+| Path                                 | Contents                                                      | Status       |
+| ------------------------------------ | ------------------------------------------------------------- | ------------ |
+| [`packages/core`](packages/core)     | Pure domain logic: parsers, test identity, digest, quarantine | Built (M1)   |
+| [`packages/cli`](packages/cli)       | `unflake analyze` for local report files                      | Built (M1)   |
+| [`packages/action`](packages/action) | GitHub Action: job summary, quarantine gate, fails open       | Built (M2)   |
+| `apps/api`                           | Cloudflare Workers + Durable Objects backend                  | M3           |
+| `apps/web`                           | Dashboard                                                     | M3           |
+| [`fixtures/`](fixtures)              | Real test reports with provenance, used as parser inputs      | 3 frameworks |
+| [`docs/`](docs)                      | Product, architecture, ADRs, roadmap                          | Ongoing      |
 
 ## Development
 
@@ -132,7 +133,7 @@ Other scripts:
 
 - `pnpm format` auto-fixes lint and formatting.
 - `pnpm build` builds the packages.
-- `pnpm fixtures:generate` regenerates the report fixtures.
+- `pnpm fixtures:generate` regenerates the report fixtures. The pytest ones need Python 3.10+.
 
 **Windows:** keep the clone in a short path such as `C:\dev\unflake`. Deep paths exceed the
 260-character limit inside `node_modules` unless long paths are enabled.

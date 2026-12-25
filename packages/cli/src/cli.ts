@@ -24,8 +24,8 @@ export const USAGE = `Usage: unflake analyze <report-or-glob>... [options]
 Reads test reports and lists the tests that failed and the ones that were flaky:
 failed, then passed, in the same run.
 
-Reads JUnit XML from any framework, Vitest JSON and JUnit, and Playwright JSON,
-recognizing each by its content.
+Reads JUnit XML from any framework (Vitest's and pytest's in more detail), Vitest
+JSON and Playwright JSON, recognizing each by its content.
 
 Options:
   --json               Print the run's digest (docs/adr/0007) instead of a summary

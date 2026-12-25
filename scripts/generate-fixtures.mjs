@@ -8,6 +8,9 @@
  *
  * The sample suites fail on purpose, so a non-zero exit from the framework is expected.
  * A missing report, or machine details surviving the scrub, is an error.
+ *
+ * The pytest fixtures also need Python 3.10 or later on the PATH (or in $PYTHON). pytest itself is
+ * installed into node_modules/.cache, at the versions fixtures/sources/pytest-requirements.txt pins.
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -45,6 +48,22 @@ const suites = [
     provenance: "load-error.provenance.json",
     run: runPlaywright,
   },
+  {
+    framework: "pytest",
+    source: "fixtures/sources/pytest-basic",
+    outDir: "fixtures/reports/pytest",
+    reports: { junit: "basic.junit.xml" },
+    provenance: "basic.provenance.json",
+    run: runPytest,
+  },
+  {
+    framework: "pytest",
+    source: "fixtures/sources/pytest-load-error",
+    outDir: "fixtures/reports/pytest",
+    reports: { junit: "load-error.junit.xml" },
+    provenance: "load-error.provenance.json",
+    run: runPytest,
+  },
 ];
 
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -59,10 +78,12 @@ function replacePath(text, path, replacement) {
 }
 
 /** Removes absolute paths, the hostname and the username from report text. */
-function scrub(text) {
+function scrub(text, file) {
+  // XML can't hold a bare <repo>.
+  const repo = file.endsWith(".xml") ? "&lt;repo&gt;" : "<repo>";
   let out = text.replace(/\r\n/g, "\n");
   out = replacePath(out, process.execPath, "node");
-  out = replacePath(out, repoRoot, "<repo>");
+  out = replacePath(out, repoRoot, repo);
   return out.replace(/hostname="[^"]*"/g, 'hostname="fixture-host"');
 }
 
@@ -119,6 +140,77 @@ function runPlaywright(suite) {
   return { exitCode, files: [json] };
 }
 
+const PYTEST_REQUIREMENTS = join(repoRoot, "fixtures/sources/pytest-requirements.txt");
+
+let pytestEnvironment;
+
+/** The Python of a virtual environment that has exactly the pinned pytest packages. */
+function pytestPython() {
+  pytestEnvironment ??= createPytestEnvironment();
+  return pytestEnvironment;
+}
+
+function createPytestEnvironment() {
+  const directory = join(repoRoot, "node_modules/.cache/unflake-fixtures/pytest");
+  const python = join(
+    directory,
+    process.platform === "win32" ? "Scripts/python.exe" : "bin/python",
+  );
+  const systemPython = process.env.PYTHON ?? (process.platform === "win32" ? "python" : "python3");
+  if (!existsSync(python)) python3(systemPython, ["-m", "venv", directory]);
+  python3(python, [
+    "-m",
+    "pip",
+    "install",
+    "--quiet",
+    "--disable-pip-version-check",
+    "--requirement",
+    PYTEST_REQUIREMENTS,
+  ]);
+  return python;
+}
+
+/** Runs Python and returns its output. Any failure is an error. */
+function python3(python, args) {
+  const result = spawnSync(python, args, {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "inherit"],
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`${python} ${args.join(" ")} exited ${result.status}`);
+  return result.stdout.trim();
+}
+
+function runPytest(suite) {
+  const python = pytestPython();
+  const junit = join(repoRoot, suite.outDir, suite.reports.junit);
+  // From the suite's own directory, as a Python project runs its tests.
+  const result = spawnSync(
+    python,
+    ["-m", "pytest", "-p", "no:cacheprovider", "--color=no", `--junitxml=${junit}`],
+    {
+      cwd: join(repoRoot, suite.source),
+      stdio: "inherit",
+      // UTC, because pytest writes the local time zone into the report.
+      env: {
+        ...process.env,
+        CI: "",
+        PYTEST_ADDOPTS: "",
+        PYTHONDONTWRITEBYTECODE: "1",
+        TZ: "UTC",
+      },
+    },
+  );
+  if (result.error) throw result.error;
+  const pins = readFileSync(PYTEST_REQUIREMENTS, "utf8").matchAll(/^([\w-]+)==(\S+)$/gm);
+  const { pytest, ...plugins } = Object.fromEntries([...pins].map(([, name, pin]) => [name, pin]));
+  return {
+    exitCode: result.status,
+    files: [junit],
+    versions: { frameworkVersion: pytest, plugins, python: python3(python, ["--version"]) },
+  };
+}
+
 const only = process.argv.slice(2);
 const selected = only.length === 0 ? suites : suites.filter((s) => only.includes(s.framework));
 if (selected.length === 0) {
@@ -128,11 +220,11 @@ if (selected.length === 0) {
 
 for (const suite of selected) {
   mkdirSync(join(repoRoot, suite.outDir), { recursive: true });
-  const { exitCode, files } = suite.run(suite);
+  const { exitCode, files, versions } = suite.run(suite);
 
   for (const file of files) {
     if (!existsSync(file)) throw new Error(`Expected report was not written: ${file}`);
-    const cleaned = scrub(readFileSync(file, "utf8"));
+    const cleaned = scrub(readFileSync(file, "utf8"), file);
     assertClean(cleaned, file);
     writeFileSync(file, cleaned);
   }
@@ -141,7 +233,7 @@ for (const suite of selected) {
     generator: "scripts/generate-fixtures.mjs",
     source: suite.source,
     framework: suite.framework,
-    frameworkVersion: packageVersion(suite.package),
+    ...(versions ?? { frameworkVersion: packageVersion(suite.package) }),
     node: process.version,
     frameworkExitCode: exitCode,
     generatedAt: new Date().toISOString(),

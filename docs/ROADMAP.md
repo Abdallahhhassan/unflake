@@ -29,7 +29,9 @@ Each milestone ends in something usable. Estimates assume part-time work.
       holds one entry per error, not per attempt
 - [x] `test(fixtures)` + `feat(core)`: Playwright JSON: every attempt, per project, including
       `test.fail()`, `repeatEach` and files that fail to load
-- [ ] `test(fixtures)` + `feat(core)`: pytest, gotestsum and Maven Surefire (`flakyFailure` /
+- [x] `test(fixtures)` + `feat(core)`: pytest JUnit, including reruns, which it writes as extra
+      testcases that look like passes
+- [ ] `test(fixtures)` + `feat(core)`: gotestsum and Maven Surefire (`flakyFailure` /
       `rerunFailure`), each fixture-first
 - [x] `feat(core)`: digest format v1 (`schemaVersion`, `parserVersion`), validated by `readDigest`
       ([ADR-0007](adr/0007-digest-format.md))
