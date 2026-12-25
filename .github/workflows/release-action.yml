@@ -1,0 +1,89 @@
+name: Release Action
+
+# Started by hand on main. See docs/adr/0009-release-the-action-as-a-bundle.md.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, such as 0.1.0. The major tag (v0) moves to it.
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release-action
+  cancel-in-progress: false
+
+env:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+
+jobs:
+  build:
+    name: Check and build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Enable pnpm
+        run: corepack enable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint, build, typecheck, test
+        run: pnpm check
+
+      - name: Upload the bundle
+        uses: actions/upload-artifact@v6
+        with:
+          name: action-dist
+          path: packages/action/dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Tag and push
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # This token can move the tags that other repositories run, so this job installs nothing: it
+    # runs only Git and release.mjs, which has no dependencies.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # release.mjs compares the version with every earlier tag.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Download the bundle
+        uses: actions/download-artifact@v7
+        with:
+          name: action-dist
+          path: packages/action/dist/
+
+      - name: Commit, tag and push
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node packages/action/release.mjs "$VERSION"
+          git push --atomic origin "refs/tags/v$VERSION" "+refs/tags/v${VERSION%%.*}"
