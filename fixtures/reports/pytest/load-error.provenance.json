@@ -1,0 +1,16 @@
+{
+  "generator": "scripts/generate-fixtures.mjs",
+  "source": "fixtures/sources/pytest-load-error",
+  "framework": "pytest",
+  "frameworkVersion": "9.2.0",
+  "plugins": {
+    "pytest-rerunfailures": "16.7"
+  },
+  "python": "Python 3.12.10",
+  "node": "v24.18.0",
+  "frameworkExitCode": 2,
+  "generatedAt": "2026-12-25T18:08:09.023Z",
+  "reports": [
+    "fixtures/reports/pytest/load-error.junit.xml"
+  ]
+}

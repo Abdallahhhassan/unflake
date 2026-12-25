@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="3" failures="9" skipped="2" tests="24" time="0.653" timestamp="2026-12-25T18:08:05.779378+00:00" hostname="fixture-host"><testcase classname="tests.test_checkout" name="test_applies_a_percentage_coupon" time="0.001" /><testcase classname="tests.test_checkout" name="test_rejects_an_expired_coupon" time="0.001"><failure message="AssertionError: assert 'expired' == 'valid'&#10;  &#10;  - valid&#10;  + expired">def test_rejects_an_expired_coupon():
+&gt;       assert "expired" == "valid"
+E       AssertionError: assert 'expired' == 'valid'
+E         
+E         - valid
+E         + expired
+
+tests\test_checkout.py:21: AssertionError</failure></testcase><testcase classname="tests.test_checkout" name="test_applies_a_gift_card" time="0.000"><skipped type="pytest.skip" message="gift cards are not built yet">&lt;repo&gt;\fixtures\sources\pytest-basic\tests\test_checkout.py:24: gift cards are not built yet</skipped></testcase><testcase classname="tests.test_checkout" name="test_reads_the_cart" time="0.001"><failure message="AttributeError: 'NoneType' object has no attribute 'items'">def test_reads_the_cart():
+        cart = None
+&gt;       cart.items()
+        ^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'items'
+
+tests\test_checkout.py:31: AttributeError</failure></testcase><testcase classname="tests.test_checkout" name="test_rounds_half_even" time="0.001"><skipped type="pytest.xfail" message="known rounding bug" /></testcase><testcase classname="tests.test_checkout" name="test_unexpectedly_passes" time="0.001"><failure message="[XPASS(strict)] was fixed">[XPASS(strict)] was fixed</failure></testcase><testcase classname="tests.test_checkout" name="test_formats[EUR]" time="0.001" /><testcase classname="tests.test_checkout" name="test_formats[JPY]" time="0.001"><failure message="AssertionError: assert 'JPY' != 'JPY'">currency = 'JPY'
+
+    @pytest.mark.parametrize("currency", ["EUR", "JPY", "a::b.c[d]"])
+    def test_formats(currency):
+&gt;       assert currency != "JPY"
+E       AssertionError: assert 'JPY' != 'JPY'
+
+tests\test_checkout.py:46: AssertionError</failure></testcase><testcase classname="tests.test_checkout" name="test_formats[a::b.c[d]]" time="0.001" /><testcase classname="tests.test_checkout.TestPayments" name="test_charges_the_card" time="0.001" /><testcase classname="tests.test_checkout.TestPayments.TestRefunds" name="test_refunds_the_card" time="0.001"><failure message="AssertionError: assert 'refunded' == 'pending'&#10;  &#10;  - pending&#10;  + refunded">self = &lt;test_checkout.TestPayments.TestRefunds object at 0x00000168715EDFA0&gt;
+
+    def test_refunds_the_card(self):
+&gt;       assert "refunded" == "pending"
+E       AssertionError: assert 'refunded' == 'pending'
+E         
+E         - pending
+E         + refunded
+
+tests\test_checkout.py:55: AssertionError</failure></testcase><testcase classname="tests.test_checkout.LegacyTest" name="test_from_unittest" time="0.001" /><testcase classname="tests.test_checkout" name="test_with_broken_setup" time="0.001"><error message="failed on setup with &quot;RuntimeError: no database&quot;">@pytest.fixture
+    def broken_setup():
+&gt;       raise RuntimeError("no database")
+E       RuntimeError: no database
+
+tests\test_checkout.py:65: RuntimeError</error></testcase><testcase classname="tests.test_checkout" name="test_passes_then_breaks_in_teardown" time="0.001"><error message="failed on teardown with &quot;RuntimeError: couldn't drop the database&quot;">@pytest.fixture
+    def broken_teardown():
+        yield
+&gt;       raise RuntimeError("couldn't drop the database")
+E       RuntimeError: couldn't drop the database
+
+tests\test_checkout.py:71: RuntimeError</error></testcase><testcase classname="tests.test_checkout" name="test_fails_then_breaks_in_teardown" time="0.001"><failure message="assert 1 == 2">broken_teardown = None
+
+    def test_fails_then_breaks_in_teardown(broken_teardown):
+&gt;       assert 1 == 2
+E       assert 1 == 2
+
+tests\test_checkout.py:83: AssertionError</failure></testcase><testcase classname="tests.test_checkout" name="test_fails_then_breaks_in_teardown" time="0.000"><error message="failed on teardown with &quot;RuntimeError: couldn't drop the database&quot;">@pytest.fixture
+    def broken_teardown():
+        yield
+&gt;       raise RuntimeError("couldn't drop the database")
+E       RuntimeError: couldn't drop the database
+
+tests\test_checkout.py:71: RuntimeError</error></testcase><testcase classname="tests.test_checkout" name="test_flakes_once" time="0.001" /><testcase classname="tests.test_checkout" name="test_flakes_once" time="0.001" /><testcase classname="tests.test_checkout" name="test_flakes_twice" time="0.001" /><testcase classname="tests.test_checkout" name="test_flakes_twice" time="0.001" /><testcase classname="tests.test_checkout" name="test_flakes_twice" time="0.001" /><testcase classname="tests.test_checkout" name="test_fails_every_attempt" time="0.001" /><testcase classname="tests.test_checkout" name="test_fails_every_attempt" time="0.001" /><testcase classname="tests.test_checkout" name="test_fails_every_attempt" time="0.001"><failure message="AssertionError: assert 3 == 0&#10; +  where 3 = attempt('never')">@pytest.mark.flaky(reruns=2)
+    def test_fails_every_attempt():
+&gt;       assert attempt("never") == 0
+E       AssertionError: assert 3 == 0
+E        +  where 3 = attempt('never')
+
+tests\test_checkout.py:98: AssertionError</failure></testcase><testcase classname="tests.test_checkout" name="test_flakes_in_teardown" time="0.001" /><testcase classname="tests.test_checkout" name="test_flakes_in_teardown" time="0.001" /><testcase classname="tests.test_checkout" name="test_with_subtests" time="0.020"><failure message="AssertionError: assert 'large' == 'small'&#10;  &#10;  - small&#10;  + large">subtests = &lt;_pytest.subtests.Subtests object at 0x00000168715FD2E0&gt;
+
+    def test_with_subtests(subtests):
+        for size in ("small", "large"):
+            with subtests.test("ships", size=size):
+&gt;               assert size == "small"
+E               AssertionError: assert 'large' == 'small'
+E                 
+E                 - small
+E                 + large
+
+tests\test_checkout.py:116: AssertionError</failure><failure message="contains 1 failed subtest">contains 1 failed subtest</failure></testcase></testsuite></testsuites>

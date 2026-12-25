@@ -12,6 +12,8 @@ describe("detectFormat", () => {
     ["vitest/basic.junit.xml", "vitest-junit"],
     ["playwright/basic.json", "playwright-json"],
     ["playwright/load-error.json", "playwright-json"],
+    ["pytest/basic.junit.xml", "pytest-junit"],
+    ["pytest/load-error.junit.xml", "pytest-junit"],
   ])("recognizes the %s fixture as %s", (path, expected) => {
     expect(detectFormat(fixture(path))).toBe(expected);
   });
@@ -39,6 +41,22 @@ describe("detectFormat", () => {
       "junit",
     ],
     ["an unclosed root tag", '<testsuites name="vitest tests"', "junit"],
+    [
+      "pytest 7, whose root has no name",
+      '<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0">',
+      "pytest-junit",
+    ],
+    [
+      "pytest with a suite name of its own",
+      '<testsuites name="pytest tests"><testsuite name="backend">',
+      "pytest-junit",
+    ],
+    [
+      "a suite that only mentions pytest",
+      '<testsuites><testsuite name="pytest-like" hostname="pytest">',
+      "junit",
+    ],
+    ["an unclosed suite tag", '<testsuites><testsuite name="pytest"', "junit"],
     ["Vitest JSON", '{"numTotalTestSuites":1,"testResults":[]}', "vitest-json"],
     ["Playwright JSON", '{\n  "config": {\n    "rootDir": "/repo"', "playwright-json"],
     ["some other JSON", '{"tests": []}', undefined],

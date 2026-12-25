@@ -18,9 +18,9 @@ fixtures/
    `pnpm fixtures:generate playwright` for one framework's fixtures. Commit the source, the
    reports and their provenance together.
 2. **Provenance is automatic.** The generator records the framework version, Node version, exit
-   code and timestamp next to each report: in `provenance.json`, or in
+   code and timestamp (for pytest, also the Python and plugin versions) next to each report: in `provenance.json`, or in
    `<scenario>.provenance.json` where one directory holds several scenarios.
-3. **Scrubbed.** The repository path becomes `<repo>`, the path of the Node binary becomes `node`
+3. **Scrubbed.** The repository path becomes `<repo>` (escaped in XML), the path of the Node binary becomes `node`
    and the hostname becomes `fixture-host`. The generator refuses to write a report that still
    contains this machine's hostname or username.
 4. **Reports from users** (e.g. attached to a bug) must be minimized and anonymized first, with
@@ -124,3 +124,51 @@ What the JSON report records:
 - Because a file that fails to load leaves no tests at all, the adapter reports it in
   `failedFiles`. An error with no location, or one outside the repository, can't be pinned on a
   file and is left out; the run still fails in CI.
+
+### `reports/pytest/*.junit.xml` (pytest 9.2.0, pytest-rerunfailures 16.7)
+
+pytest has no JSON reporter of its own, so these are its `--junitxml` reports. The versions are
+pinned in [`sources/pytest-requirements.txt`](sources/pytest-requirements.txt). The generator
+installs them into `node_modules/.cache`, and needs Python 3.10 or later on the `PATH`.
+
+`basic.junit.xml` is generated from
+[`sources/pytest-basic`](sources/pytest-basic/tests/test_checkout.py). It covers passes, failures,
+skips, expected failures, parameters, classes, `unittest`, subtests, fixtures that raise in setup or
+teardown, and four tests with reruns. `load-error.junit.xml` is generated from
+[`sources/pytest-load-error`](sources/pytest-load-error/tests/test_broken.py), where one of two test
+files raises as pytest imports it.
+
+What the report records:
+
+| Behavior                             | pytest JUnit                                                                                                                       |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Failed attempt that was rerun        | **Disguised**: one more `<testcase>` for the test, with no `<failure>`, exactly like a pass                                        |
+| Last attempt                         | The last `<testcase>` for the test, with its real result                                                                           |
+| Test fails, then its teardown raises | Two `<testcase>` elements for one attempt: a `<failure>`, then an `<error>`                                                        |
+| Setup or teardown raises             | `<error>`, with a message that starts with `failed on setup` or `failed on teardown`                                               |
+| Expected failure (`xfail`)           | `<skipped type="pytest.xfail">`. An unexpected pass is a `<failure>` if `strict`                                                   |
+| Failed subtests                      | One `<failure>` each, all in their test's `<testcase>`                                                                             |
+| File, module and classes             | Joined with dots in `classname`: `tests.test_checkout.TestPayments`. Only `junit_family=xunit1` adds `file`, relative to `rootdir` |
+| A file that fails to import          | A `<testcase>` named after the module, with `<error message="collection failure">`. By default no test runs at all                 |
+
+**What this means:**
+
+- Counting `<testcase>` elements, as a generic JUnit reader does, turns a flaky test into several
+  passes. The [pytest adapter](../packages/core/src/parsers/pytest-junit.ts) relies on the fact that
+  only a failed attempt is rerun: of several testcases for one test, a clean one that isn't the last
+  was a failure.
+- Not every setup leaves that trace. We tried these by hand, without a fixture:
+
+  | Setup                                                           | Failed attempts                    |
+  | --------------------------------------------------------------- | ---------------------------------- |
+  | pytest-rerunfailures 16.7 on pytest 9.2, also with pytest-xdist | Extra testcases, as in the fixture |
+  | flaky on pytest 8.4                                             | Extra testcases                    |
+  | pytest-rerunfailures 14.0 on pytest 7.4                         | None: a flake looks like one pass  |
+  | pytest-retry on pytest 8.4                                      | None                               |
+
+- Running a test twice on purpose, with `--keep-duplicates`, looks like a rerun too, so a test that
+  passed twice would be reported as flaky.
+- `classname` starts at pytest's `rootdir`. In a repository with several pytest projects, give each
+  its own `--junit-prefix`, or two tests with the same module and name share an ID.
+- The adapter puts a file that fails to import in `failedFiles`, so it can't be quarantined like a
+  test.

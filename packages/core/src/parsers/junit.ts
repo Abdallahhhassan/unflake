@@ -1,4 +1,4 @@
-import type { AttemptOutcome, TestCaseResult, TestIdentity } from "../model.js";
+import type { Attempt, AttemptOutcome, TestIdentity, TestReport } from "../model.js";
 import { isAbsolutePath, relativeToRepo } from "./repo-path.js";
 import { type ParseResult, parsed, reject, unexpected } from "./result.js";
 import { parseXmlDocument, type XmlElement } from "./xml.js";
@@ -37,24 +37,42 @@ export function parseJunitXml(text: string, options: JunitXmlOptions): ParseResu
   });
 }
 
-/** A `<testcase>` handed to a dialect to identify. */
+/** A `<testcase>` handed to a dialect. */
 export interface Testcase {
   readonly element: XmlElement;
   /** The `name` attribute, which every testcase must have. */
   readonly name: string;
+  /** What the element itself says about how the test went. */
+  readonly attempt: Attempt;
+  /** Path of the `<testsuite>` the testcase is directly in, such as `/testsuites/testsuite[2]`. */
+  readonly suite: string;
 }
 
 /**
- * Parses a JUnit report, letting the dialect decide each testcase's identity. Everything else
- * (structure, outcomes, durations, errors) is the same for every dialect.
+ * Parses a JUnit report in which every testcase is one test with one attempt, letting the dialect
+ * decide its identity. Everything else (structure, outcomes, durations, errors) is the same.
  */
 export function parseJunit(
   text: string,
   identify: (testcase: Testcase) => TestIdentity,
 ): ParseResult {
+  return parseTestcases(text, (testcases) => ({
+    tests: testcases.map((testcase) => ({
+      identity: identify(testcase),
+      attempts: [testcase.attempt],
+    })),
+    failedFiles: [],
+  }));
+}
+
+/** Parses a JUnit report, letting the dialect decide what its testcases, in order, mean. */
+export function parseTestcases(
+  text: string,
+  read: (testcases: readonly Testcase[]) => TestReport,
+): ParseResult {
   const xml = parseXmlDocument(text);
   if (!xml.ok) return xml;
-  return parsed(() => ({ tests: readTests(xml.root, identify), failedFiles: [] }));
+  return parsed(() => read(testcasesIn(xml.root)));
 }
 
 /**
@@ -67,48 +85,34 @@ export function repoFile(file: string | undefined, repoRoot: string): string | u
   return relativeToRepo(repoRoot, file) ?? reject({ kind: "outside-repo", file });
 }
 
-function readTests(
-  root: XmlElement,
-  identify: (testcase: Testcase) => TestIdentity,
-): TestCaseResult[] {
+function testcasesIn(root: XmlElement): Testcase[] {
   if (root.name !== "testsuites" && root.name !== "testsuite") {
     unexpected(`/${root.name}`, "a <testsuites> or <testsuite> root element");
   }
-  const tests: TestCaseResult[] = [];
-  collect(root, `/${root.name}`, identify, tests);
-  return tests;
+  const testcases: Testcase[] = [];
+  collect(root, `/${root.name}`, testcases);
+  return testcases;
 }
 
-/** Adds the testcases in `suite`, and in suites nested in it, to `tests` in document order. */
-function collect(
-  suite: XmlElement,
-  path: string,
-  identify: (testcase: Testcase) => TestIdentity,
-  tests: TestCaseResult[],
-): void {
+/** Adds the testcases in `suite`, and in suites nested in it, to `testcases` in document order. */
+function collect(suite: XmlElement, path: string, testcases: Testcase[]): void {
   const seen = new Map<string, number>();
   for (const child of suite.children) {
     // Paths count same-named siblings from 1, as XPath does: /testsuites/testsuite[2].
     const index = (seen.get(child.name) ?? 0) + 1;
     seen.set(child.name, index);
     const childPath = `${path}/${child.name}[${index}]`;
-    if (child.name === "testsuite") collect(child, childPath, identify, tests);
-    else if (child.name === "testcase") tests.push(readTestcase(child, childPath, identify));
+    if (child.name === "testsuite") collect(child, childPath, testcases);
+    else if (child.name === "testcase") testcases.push(readTestcase(child, childPath, path));
   }
 }
 
-function readTestcase(
-  element: XmlElement,
-  path: string,
-  identify: (testcase: Testcase) => TestIdentity,
-): TestCaseResult {
+function readTestcase(element: XmlElement, path: string, suite: string): Testcase {
   const name = element.attributes.get("name") ?? unexpected(`${path}/@name`, "an attribute");
   const outcome = outcomeOfTestcase(element);
   const durationMs = millisecondsOf(element.attributes.get("time"));
-  return {
-    identity: identify({ element, name }),
-    attempts: [durationMs === undefined ? { outcome } : { outcome, durationMs }],
-  };
+  const attempt = durationMs === undefined ? { outcome } : { outcome, durationMs };
+  return { element, name, attempt, suite };
 }
 
 function outcomeOfTestcase(testcase: XmlElement): AttemptOutcome {

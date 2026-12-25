@@ -1,0 +1,3 @@
+# The pytest fixtures are generated with exactly these versions (scripts/generate-fixtures.mjs).
+pytest==9.2.0
+pytest-rerunfailures==16.7
