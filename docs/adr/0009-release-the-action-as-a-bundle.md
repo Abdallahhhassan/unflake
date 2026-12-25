@@ -1,6 +1,6 @@
 # 0009. Release the Action as a bundle, on tags rather than on `main`
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-25
 
 ## Context
